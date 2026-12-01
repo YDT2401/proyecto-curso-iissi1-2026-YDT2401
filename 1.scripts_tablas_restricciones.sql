@@ -1,3 +1,13 @@
+DROP TABLE IF EXISTS Reseña;
+DROP TABLE IF EXISTS Factura;
+DROP TABLE IF EXISTS Incidencias;
+DROP TABLE IF EXISTS Servicios;
+DROP TABLE IF EXISTS Trabajadores;
+DROP TABLE IF EXISTS Clientes;
+DROP TABLE IF EXISTS Administradores;
+DROP TABLE IF EXISTS Usuarios;
+
+
 CREATE OR REPLACE TABLE Usuarios (
     id INT PRIMARY KEY AUTO_INCREMENT,
     email VARCHAR(255) UNIQUE NOT NULL,
@@ -60,4 +70,26 @@ CREATE OR REPLACE TABLE Incidencias (
     FOREIGN KEY (administradorId) REFERENCES Administradores(id) 
         ON DELETE SET NULL 
         ON UPDATE SET NULL
+);
+
+CREATE OR REPLACE TABLE Factura(
+	 id INT PRIMARY KEY AUTO_INCREMENT,
+	 fechaEmision DATE NOT NULL,
+	 importeTotal DECIMAL(5,2) NOT NULL,
+	 pagada BOOLEAN NOT NULL,
+	 servicioId INT NOT NULL,
+	 FOREIGN KEY (servicioId) REFERENCES Servicios(id) 
+        ON DELETE RESTRICT 
+        ON UPDATE RESTRICT
+);
+
+CREATE OR REPLACE TABLE Reseña(
+	 id INT PRIMARY KEY AUTO_INCREMENT,
+	 puntuacion INT NOt NULL,
+	 fecha DATE NOT NULL,
+	 comentario VARCHAR(255) NOT NULL,
+	 servicioId INT NOT NULL,
+	 FOREIGN KEY (servicioId) REFERENCES Servicios(id) 
+        ON DELETE RESTRICT 
+        ON UPDATE RESTRICT
 );
