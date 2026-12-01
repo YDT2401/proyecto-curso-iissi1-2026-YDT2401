@@ -1,3 +1,5 @@
+DROP TABLE IF EXISTS Mensaje;
+DROP TABLE IF EXISTS Chat;
 DROP TABLE IF EXISTS Reseña;
 DROP TABLE IF EXISTS Factura;
 DROP TABLE IF EXISTS Incidencias;
@@ -85,11 +87,43 @@ CREATE OR REPLACE TABLE Factura(
 
 CREATE OR REPLACE TABLE Reseña(
 	 id INT PRIMARY KEY AUTO_INCREMENT,
-	 puntuacion INT NOt NULL,
+	 puntuacion INT NOT NULL,
 	 fecha DATE NOT NULL,
-	 comentario VARCHAR(255) NOT NULL,
+	 comentario VARCHAR(255),
 	 servicioId INT NOT NULL,
+	 clienteId INT NOT NULL,
 	 FOREIGN KEY (servicioId) REFERENCES Servicios(id) 
         ON DELETE RESTRICT 
-        ON UPDATE RESTRICT
+        ON UPDATE RESTRICT,
+    FOREIGN KEY (clienteId) REFERENCES Clientes(id) 
+        ON DELETE RESTRICT 
+        ON UPDATE CASCADE
+);
+
+CREATE OR REPLACE TABLE Chat(
+	 id INT PRIMARY KEY AUTO_INCREMENT,
+	 fechaCreacion DATE NOT NULL,
+	 activo BOOLEAN NOT NULL,
+	 servicioId INT NOT NULL,
+	 IncidenciaId INT, 
+	 FOREIGN KEY (servicioId) REFERENCES Servicios(id) 
+        ON DELETE RESTRICT 
+        ON UPDATE RESTRICT,
+    FOREIGN KEY (incidenciaId) REFERENCES Incidencias(id) 
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+
+CREATE OR REPLACE TABLE Mensaje(
+	 id INT PRIMARY KEY AUTO_INCREMENT,
+	 contenido VARCHAR(255) NOT NULL,
+	 fechaHora DATETIME NOT NULL,
+	 servicioId INT NOT NULL,
+	 usuarioId INT NOT NULL,
+	 FOREIGN KEY (servicioId) REFERENCES Servicios(id) 
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    FOREIGN KEY (usuarioId) REFERENCES Usuarios(id) 
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
 );
