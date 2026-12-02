@@ -1,7 +1,7 @@
-DROP TABLE IF EXISTS Mensaje;
-DROP TABLE IF EXISTS Chat;
-DROP TABLE IF EXISTS Reseña;
-DROP TABLE IF EXISTS Factura;
+DROP TABLE IF EXISTS Mensajes;
+DROP TABLE IF EXISTS Chats;
+DROP TABLE IF EXISTS Resenas;
+DROP TABLE IF EXISTS Facturas;
 DROP TABLE IF EXISTS Incidencias;
 DROP TABLE IF EXISTS Servicios;
 DROP TABLE IF EXISTS Trabajadores;
@@ -40,7 +40,8 @@ CREATE TABLE Trabajadores (
     usuarioId INT NOT NULL,
     dni VARCHAR(255) NOT NULL,
     tarifaHora DECIMAL(10,2) NOT NULL,
-    validado BOOLEAN NOT NULL,
+    validado BOOLEAN NOT NULL DEFAULT FALSE,
+    zonaTrabajo VARCHAR(255) NOT NULL,
     FOREIGN KEY (usuarioId) REFERENCES Usuarios(id)
         ON DELETE CASCADE 
         ON UPDATE CASCADE
@@ -50,9 +51,9 @@ CREATE OR REPLACE TABLE Servicios (
 	id INT PRIMARY KEY AUTO_INCREMENT,
 	clienteId INT NOT NULL,
 	trabajadorId INT NOT NULL,
-	fechaInicio DATE NOT NULL,
-	fechaFin DATE NOT NULL,
-	estadoServicio ENUM("pendiente","en_proceso","finalizado","cancelado") NOT NULL,
+	fechaInicio DATETIME NOT NULL,
+	fechaFin DATETIME NOT NULL CHECK(fechaFin > fechaInicio),
+	estadoServicio ENUM('Pendiente','En_proceso','Finalizado','Cancelado') NOT NULL,
 	costeTotal DECIMAL(10,2),
 	FOREIGN KEY (clienteId) REFERENCES Clientes(id)
 		ON DELETE CASCADE  
@@ -65,29 +66,38 @@ CREATE OR REPLACE TABLE Servicios (
 CREATE OR REPLACE TABLE Incidencias (
     id INT PRIMARY KEY AUTO_INCREMENT,
     clienteId INT NOT NULL,
-    administradorId INT,
+    administradorId INT NOT NULL,
+    servicioId INT NOT NULL,
+    asunto VARCHAR(255) NOT NULL,
+    descripcion VARCHAR(255) NOT NULL,
+    estado ENUM('Abierta', 'En revision', 'Resuelta') NOT NULL,
+    fechaApertura DATE NOT NULL,
+    fechaResolucion DATE CHECK(fechaResolucion IS NULL OR fechaResolucion > fechaApertura),
     FOREIGN KEY (clienteId) REFERENCES Clientes(id) 
         ON DELETE RESTRICT 
         ON UPDATE RESTRICT,
     FOREIGN KEY (administradorId) REFERENCES Administradores(id) 
-        ON DELETE SET NULL 
-        ON UPDATE SET NULL
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE,
+    FOREIGN KEY (servicioId) REFERENCES Servicios(id) 
+        ON DELETE CASCADE 
+        ON UPDATE CASCADE
 );
 
 CREATE OR REPLACE TABLE Facturas(
 	 id INT PRIMARY KEY AUTO_INCREMENT,
-	 fechaEmision DATE NOT NULL,
+	 fechaPago DATE,
 	 importeTotal DECIMAL(5,2) NOT NULL,
-	 pagada BOOLEAN NOT NULL,
+	 pagada BOOLEAN NOT NULL CHECK((fechaPago IS NULL AND pagada IS FALSE) OR (fechaPago IS NOT NULL AND pagada IS TRUE)),
 	 servicioId INT NOT NULL,
 	 FOREIGN KEY (servicioId) REFERENCES Servicios(id) 
         ON DELETE RESTRICT 
         ON UPDATE RESTRICT
 );
 
-CREATE OR REPLACE TABLE Reseñas(
+CREATE OR REPLACE TABLE Resenas(
 	 id INT PRIMARY KEY AUTO_INCREMENT,
-	 puntuacion INT NOT NULL,
+	 puntuacion INT NOT NULL CHECK(puntuacion BETWEEN 1 AND 5),
 	 fecha DATE NOT NULL,
 	 comentario VARCHAR(255),
 	 servicioId INT NOT NULL,
