@@ -48,6 +48,16 @@ CREATE TABLE Trabajadores (
         ON UPDATE CASCADE
 );
 
+CREATE OR REPLACE TABLE Especialidad(
+	 id INT PRIMARY KEY AUTO_INCREMENT,
+	 nombre VARCHAR(255) NOT NULL,
+	 descripcion VARCHAR(255) NOT NULL,
+	 trabajadorId INT,
+	 FOREIGN KEY (trabajadorId) REFERENCES Trabajadores(id) 
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+
 CREATE OR REPLACE TABLE Servicios (
 	id INT PRIMARY KEY AUTO_INCREMENT,
 	clienteId INT NOT NULL,
@@ -139,12 +149,3 @@ CREATE OR REPLACE TABLE Mensajes(
         ON UPDATE CASCADE
 );
 
-CREATE OR REPLACE TABLE Especialidad(
-	 id INT PRIMARY KEY AUTO_INCREMENT,
-	 nombre VARCHAR(255) NOT NULL,
-	 descripcion VARCHAR(255) NOT NULL,
-	 trabajadorId INT,
-	 FOREIGN KEY (trabajadorId) REFERENCES Trabajadores(id) 
-        ON DELETE CASCADE
-        ON UPDATE CASCADE
-);
