@@ -145,8 +145,8 @@ Para garantizar el cobro correcto y permitir la consulta del historial de pagos
 #### RF.01. Suma total de los importes de los pagos
 Consulta para calcular la suma de los importes totales de las facturas (usando el atributo importeTotal) que están marcadas como pagadas (pagada = true).   
 
-#### RF.02. Listado de clientes con más servicios  
-Consulta para obtener un listado de clientes (mostrando su nombre y dirección) ordenados de forma descendente por el número total de servicios que han contratado en la plataforma.   
+#### RF.02. Listado de clientes con más servicios 
+Consulta para obtener un listado de clientes (mostrando su nombre y dirección) ordenados de forma descendente por el número total de servicios que han contratado en la plataforma y que aparezca este número.   
 
 #### RF.03. Trabajadores mejor valorados por especialidad
 Consulta para listar el nombre, DNI y tarifaHora de los trabajadores, ordenados por la nota media de la puntuacion de sus reseñas, filtrando exclusivamente por una especialidad concreta.   
