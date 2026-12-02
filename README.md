@@ -433,7 +433,7 @@ para garantizar que los datos bancarios no sean almacenados en los servidores de
 ## 5. Modelo conceptual
 
 ### 5.1. Diagramas de clases UML
-<img src="imagenes/modelado.png" alt="Modelado conceptual del trabajo" width="1001">
+<img src="imagenes/modelado conceptual.png" alt="Modelado conceptual del trabajo" width="1001">
 
 ### 5.2. Escenarios de prueba
 
