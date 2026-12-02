@@ -1,3 +1,4 @@
+DROP TABLE IF EXISTS Especialidad;
 DROP TABLE IF EXISTS Mensajes;
 DROP TABLE IF EXISTS Chats;
 DROP TABLE IF EXISTS Resenas;
@@ -142,4 +143,8 @@ CREATE OR REPLACE TABLE Especialidad(
 	 id INT PRIMARY KEY AUTO_INCREMENT,
 	 nombre VARCHAR(255) NOT NULL,
 	 descripcion VARCHAR(255) NOT NULL,
+	 trabajadorId INT,
+	 FOREIGN KEY (trabajadorId) REFERENCES Trabajadores(id) 
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
 );
