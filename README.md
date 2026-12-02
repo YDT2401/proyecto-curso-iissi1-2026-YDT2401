@@ -505,7 +505,20 @@ Diagrama de Objetos UML (Escenario 2)
 
 ## 7. Modelo relacional en 3FN
 
-- Relaciones obtenidas al aplicar la transformación del modelo conceptual.
+-Usuario(!id, #email, contraseña, nombre, telefono)
+-Administrador(!id, @usuarioId)
+-Cliente(!id, @usuarioId, direccion)
+-Trabajador(!id, @usuarioId, #dni, tarifaHora, validado, zonaTrabajo)
+-Especialidad(!id, #nombre, descripcion)
+-TrabajadorEspecialidad(!id, #(@trabajadorId, @especialidadId))
+-EstadoServicio(!id, #nombre)
+-Servicio(!id, @clienteId, @trabajadorId, @especialidadId, @estadoServicioId, fechaInicio, fechaFin, costeTotal)
+-Factura(!id, #@servicioId, fechaPago, importeTotal, pagada)
+-Resena(!id, #@servicioId, @clienteId, puntuacion, comentario, fecha)
+-EstadoIncidencia(!id, #nombre)
+-Incidencia(!id, @servicioId, @clienteId, @administradorId, @estadoIncidenciaId, asunto, descripcion, fechaApertura, fechaResolucion)
+-Chat(!id, @servicioId, #@incidenciaId, fechaCreacion, activo)
+-Mensaje(!id, @chatId, @usuarioId, @mensajeAnteriorId, contenido, fechaHora, leido)
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
