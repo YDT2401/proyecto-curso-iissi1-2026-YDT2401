@@ -1,3 +1,4 @@
+DROP TABLE IF EXISTS TrabajadorEspecialidad;
 DROP TABLE IF EXISTS Especialidad;
 DROP TABLE IF EXISTS Mensajes;
 DROP TABLE IF EXISTS Chats;
@@ -40,7 +41,7 @@ CREATE TABLE Trabajadores (
     id INT PRIMARY KEY AUTO_INCREMENT,
     usuarioId INT NOT NULL,
     dni VARCHAR(255) NOT NULL,
-    tarifaHora DECIMAL(10,2) NOT NULL,
+    tarifaHora DECIMAL(6,2) NOT NULL,
     validado BOOLEAN NOT NULL DEFAULT FALSE,
     zonaTrabajo VARCHAR(255) NOT NULL,
     FOREIGN KEY (usuarioId) REFERENCES Usuarios(id)
@@ -58,6 +59,19 @@ CREATE OR REPLACE TABLE Especialidad(
         ON UPDATE CASCADE
 );
 
+CREATE TABLE TrabajadorEspecialidad (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    trabajadorId INT NOT NULL,
+    especialidadId INT NOT NULL,
+    UNIQUE (trabajadorId, especialidadId),
+    FOREIGN KEY (trabajadorId) REFERENCES Trabajadores(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    FOREIGN KEY (especialidadId) REFERENCES Especialidades(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+
 CREATE OR REPLACE TABLE Servicios (
 	id INT PRIMARY KEY AUTO_INCREMENT,
 	clienteId INT NOT NULL,
@@ -65,7 +79,7 @@ CREATE OR REPLACE TABLE Servicios (
 	fechaInicio DATETIME NOT NULL,
 	fechaFin DATETIME NOT NULL CHECK(fechaFin > fechaInicio),
 	estadoServicio ENUM('Pendiente','En_proceso','Finalizado','Cancelado') NOT NULL,
-	costeTotal DECIMAL(10,2),
+	costeTotal DECIMAL(6,2),
 	FOREIGN KEY (clienteId) REFERENCES Clientes(id)
 		ON DELETE CASCADE  
 		ON UPDATE CASCADE,
@@ -98,7 +112,6 @@ CREATE OR REPLACE TABLE Incidencias (
 CREATE OR REPLACE TABLE Facturas(
 	 id INT PRIMARY KEY AUTO_INCREMENT,
 	 fechaPago DATE,
-	 importeTotal DECIMAL(5,2) NOT NULL,
 	 pagada BOOLEAN NOT NULL CHECK((fechaPago IS NULL AND pagada IS FALSE) OR (fechaPago IS NOT NULL AND pagada IS TRUE)),
 	 servicioId INT NOT NULL,
 	 FOREIGN KEY (servicioId) REFERENCES Servicios(id) 
