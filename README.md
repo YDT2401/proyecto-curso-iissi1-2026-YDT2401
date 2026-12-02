@@ -38,7 +38,7 @@ Para solucionar todo esto proponemos el proyecto CleanConnect, que busca digital
 
 -)Incidencia: Registra los problemas reportados por un cliente asociados a un servicio para que el administrador pueda gestionarlos, mediar y resolverlos, pudiendo existir un chat que atienda a dicha incidencia. Esta contiene un asunto, una descripción, un estado (ABIERTA, EN_REVISION o RESUELTA), una fecha de apertura y otra de resolución (esta última es opcional).
 
--)Factura: Almacena los datos del pago y del comprobante de cada servicio realizado. Registra el importe total, la fecha de pago (opcional) y si este se ha realizado ya.
+-)Factura: Almacena los datos del pago y del comprobante de cada servicio realizado. Registra la fecha de pago (opcional) y si este se ha realizado ya.
 
 -)Chat: Sala de comunicación vinculada obligatoriamente a un servicio y que puede atender a una incidencia. Agrupa la conversación activa entre los usuarios implicados, registrando su estado de actividad y fecha de creación y está compuesta por mensajes.
 
@@ -277,8 +277,6 @@ Como cliente o administrador del sistema,
 
 quiero almacenar la siguiente información sobre los pagos y comprobantes:
 
-  -)Importe total de la factura.
-
   -)Estado del pago (indicador de si está pagada o no mediante valor booleano) y su fecha (opcional).
 
   -)Servicio al que corresponde la factura.
@@ -342,7 +340,7 @@ Pruebas de aceptación:
 #### R.N.04. Retención de cobro por incidencia
 Como administrador del sistema,
 
-quiero que si hay una incidencia abierta sobre un servicio, la factura asociada mantenga su estado de cobro retenido o no pagado, para evitar transferir dinero al trabajador hasta que el conflicto sea resuelto por el administrador.
+quiero que si hay una incidencia abierta sobre un servicio, la factura asociada mantenga su estado de no pagado, para evitar transferir dinero al trabajador hasta que el conflicto sea resuelto por el administrador.
 
 Pruebas de aceptación:
 
@@ -519,7 +517,7 @@ Diagrama de Objetos UML (Escenario 2)
     
   -Servicio(!id, @clienteId, @trabajadorId, @especialidadId, estadoServicio(PENDIENTE, EN_PROCESO, FINALIZADO, CANCELADO), fechaInicio, fechaFin, costeTotal)
   
-  -Factura(!id, #@servicioId, fechaPago, importeTotal, pagada)
+  -Factura(!id, #@servicioId, fechaPago, pagada)
   
   -Resena(!id, #@servicioId, @clienteId, puntuacion, comentario, fecha)
     
