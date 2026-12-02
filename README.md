@@ -10,11 +10,11 @@
 ---
 
 ## 1. Introducción al problema
-Hoy en día, el ritmo de vida que llevamos y las jornadas de trabajo eternas hacen que las familias y los profesionales independientes no tengan tiempo libre. De toda la vida, contratar a alguien para limpiar en casa siempre ha sido gracias a recomendaciones de conocidos o gracias a agencias cuyas comisiones son altísimas. Al final de todo, es un sector donde hay muchísimo trabajo en negro, los precios nunca están fijados y cuesta la misma vida dar con alguien, establecer confianza y hallar huecos donde la persona este disponible.
+Hoy en día, el ritmo de vida que llevamos y las jornadas de trabajo eternas hacen que las familias y los profesionales independientes no tengan tiempo libre. De toda la vida, contratar a alguien para limpiar en casa siempre ha sido gracias a recomendaciones de conocidos o gracias a agencias cuyas comisiones son altísimas. Al final de todo, es un sector donde hay muchísimo trabajo en negro, los precios nunca están fijados y cuesta la misma vida dar con alguien, establecer confianza y hallar huecos donde la persona esté disponible.
 
 En cuanto a los clientes, los principales problemas son la falta de confianza para meter a una persona ajena en tu casa, lo difícil que es encontrar a alguien disponible a las horas que te interesan, tener que pagar siempre en efectivo y no tener ningun tipo de referencia o descripción sobre la actitud de la persona.
 
-En cuanto a los profesionales, se encuentran con que les cuesta bastante dar con clientes fijos, sufren impagos o cancelaciones a última hora, pierden muchísimo tiempo entre casa y casa, y encima no tienen herramientas profesionales para organizarse en el dia a dia.
+En cuanto a los profesionales, se encuentran con que les cuesta bastante dar con clientes fijos, sufren impagos o cancelaciones a última hora, pierden muchísimo tiempo entre casa y casa, y encima no tienen herramientas profesionales para organizarse en el día a día.
 
 Para solucionar todo esto proponemos el proyecto CleanConnect, que busca digitalizar y estructurar este sector mediante una aplicación móvil y web al estilo de Uber. La plataforma servirá de intermediaria para asegurar que los clientes puedan encontrar a alguien rápido de manera sencilla, ver perfiles con identidad verificada, consultar opiniones con estrellas y comentarios, y pagar de forma segura. Mientras tanto, a los profesionales les garantiza flexibilidad de horarios, cobrar siempre de manera segura, gestionar su agenda fácilmente e ir construyendo su propia reputación en el sector.
 
@@ -22,27 +22,27 @@ Para solucionar todo esto proponemos el proyecto CleanConnect, que busca digital
 
 
 ## 2. Glosario de términos
--)Usuario: Representa a cualquier persona registrada en la plataforma (cliente, trabajador o administrador). Almacena los datos de perfil básicos, las credenciales de acceso y permite gestionar acciones comunes, como el reporte de incidencias.
+-)Usuario: Representa a cualquier persona registrada en la plataforma (cliente, trabajador o administrador). Almacena los datos de perfil básicos (nombre y teléfono), las credenciales de acceso (email y contraseña) y permite crear mensajes.
 
--)Cliente: Usuarios que solicitan y contratan los servicios de limpieza. Almacena sus datos personales, de contacto y su dirección.
+-)Cliente: Usuarios que contratan los servicios de limpieza y pueden abrir incidencias y escribir reseñas. Además de los datos de perfil de un usuario, se almacena su dirección.
 
--)Trabajador: Representa a los profesionales que ofrecen sus servicios en la plataforma. Incluye sus datos personales, el estado de verificación de su identidad, zona de trabajo y disponibilidad.
+-)Trabajador: Representa a los profesionales que ofrecen sus servicios en la plataforma. Incluye sus datos personales (añadiendo su dni), el estado de validación de su cuenta, zona de trabajo, tarifa horaria y además puede tener especialidades.
 
--)Administrador: Representa al personal interno encargado de la gestión y supervisión de la plataforma. Almacena sus datos de acceso y permisos para validar las cuentas de los trabajadores, gestionar las especialidades y resolver las incidencias reportadas.
+-)Administrador: Representa al personal interno encargado de la gestión y supervisión de la plataforma. Almacena sus datos de acceso y es capaz de validar las cuentas de los trabajadores, gestionar las especialidades y gestionar las incidencias reportadas.
 
--)Especialidad: Representa los distintos tipos de limpieza que se ofrecen. Sirve para categorizar las habilidades del trabajador y facilitar la búsqueda al cliente.
+-)Especialidad: Representa los distintos tipos de limpieza que se ofrecen. Sirve para categorizar las habilidades del trabajador y facilitar la búsqueda al cliente y está compuesta por un nombre y una descripción.
 
--)Servicio: Es la entidad principal de la plataforma. Representa la reserva de un trabajo de limpieza concreto entre un cliente y un trabajador, guardando la fecha, hora, duración, ubicación, estado y la especialidad contratada.
+-)Servicio: Es la entidad principal de la plataforma. Representa la reserva de un trabajo de limpieza concreto entre un cliente y un trabajador, guardando la fecha y hora de inicio y de fin, el estado (PENDIENTE, EN_PROCESO, FINALIZADO o CANCELADO). El servicio emite una factura, pertenece a una especialidad, puede generar un chat y puede haber una reseña sobre dicho servicio.
 
--)Reseña: Guarda la valoración que realiza un cliente al terminar el servicio. Incluye una puntuación en estrellas y un comentario para construir la reputación pública del profesional.
+-)Reseña: Guarda la valoración que realiza un cliente al terminar el servicio. Incluye una puntuación en estrellas (1-5), una fecha y un comentario para construir la reputación pública del profesional.
 
--)Incidencia: Registra los problemas reportados por un cliente o un trabajador sobre un servicio para que el administrador pueda gestionarlos, mediar y resolverlos.
+-)Incidencia: Registra los problemas reportados por un cliente asociados a un servicio para que el administrador pueda gestionarlos, mediar y resolverlos, pudiendo existir un chat que atienda a dicha incidencia. Esta contiene un asunto, una descripción, un estado (ABIERTA, EN_REVISION o RESUELTA), una fecha de apertura y otra de resolución (esta última es opcional).
 
--)Factura: Almacena los datos del pago y del comprobante de cada servicio realizado. Desglosa el importe total, la comisión de la plataforma y los impuestos, registrando el estado detallado del cobro (como Pendiente, Retenida o Pagada) para gestionar correctamente los pagos o bloqueos por disputas.
+-)Factura: Almacena los datos del pago y del comprobante de cada servicio realizado. Registra el importe total, la fecha de pago (opcional) y si este se ha realizado ya.
 
--)Chat: Sala de comunicación independiente vinculada obligatoriamente a un servicio. Agrupa la conversación activa entre el cliente y el trabajador asignado, registrando su estado de actividad y fecha de creación.
+-)Chat: Sala de comunicación vinculada obligatoriamente a un servicio y que puede atender a una incidencia. Agrupa la conversación activa entre los usuarios implicados, registrando su estado de actividad y fecha de creación y está compuesta por mensajes.
 
--)Mensaje: Interacción individual enviada dentro de un chat. Incluye la fecha, la hora de envío y el contenido del texto intercambiado entre los usuarios.
+-)Mensaje: Interacción individual enviada dentro de un chat. Incluye la fecha y hora de envío, el contenido del texto intercambiado entre los usuarios y si ha sido leído o no.
   
 ---
 
