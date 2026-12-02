@@ -516,18 +516,14 @@ Diagrama de Objetos UML (Escenario 2)
   -Especialidad(!id, #nombre, descripcion)
   
   -TrabajadorEspecialidad(!id, #(@trabajadorId, @especialidadId))
-  
-  -EstadoServicio(!id, #nombre)
-  
-  -Servicio(!id, @clienteId, @trabajadorId, @especialidadId, @estadoServicioId, fechaInicio, fechaFin, costeTotal)
+    
+  -Servicio(!id, @clienteId, @trabajadorId, @especialidadId, estadoServicio(PENDIENTE, EN_PROCESO, FINALIZADO, CANCELADO), fechaInicio, fechaFin, costeTotal)
   
   -Factura(!id, #@servicioId, fechaPago, importeTotal, pagada)
   
   -Resena(!id, #@servicioId, @clienteId, puntuacion, comentario, fecha)
-  
-  -EstadoIncidencia(!id, #nombre)
-  
-  -Incidencia(!id, @servicioId, @clienteId, @administradorId, @estadoIncidenciaId, asunto, descripcion, fechaApertura, fechaResolucion)
+    
+  -Incidencia(!id, @servicioId, @clienteId, @administradorId, estadoIncidencia(ABIERTA, EN_REVISION, RESUELTA), asunto, descripcion, fechaApertura, fechaResolucion)
   
   -Chat(!id, @servicioId, #@incidenciaId, fechaCreacion, activo)
   
