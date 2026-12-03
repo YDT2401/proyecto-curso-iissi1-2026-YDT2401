@@ -155,10 +155,14 @@ CREATE OR REPLACE TABLE Mensajes(
 	 leido BOOLEAN NOT NULL DEFAULT FALSE,
 	 chatId INT NOT NULL,
 	 usuarioId INT NOT NULL,
+	 mensajeAnteriorID VARCHAR(255),
 	 FOREIGN KEY (chatId) REFERENCES Chats(id) 
         ON DELETE CASCADE
         ON UPDATE CASCADE,
     FOREIGN KEY (usuarioId) REFERENCES Usuarios(id) 
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+	FOREIGN KEY (mensajeAnteriorId) REFERENCES Mensajes(mensajeAnteriorId) 
         ON DELETE CASCADE
         ON UPDATE CASCADE
 );
