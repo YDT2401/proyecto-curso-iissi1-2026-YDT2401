@@ -66,7 +66,7 @@ BEGIN
 	DECLARE numServicios INT;
 	SET numServicios = (SELECT COUNT(servicios.id)
 								FROM servicios
-								WHERE servicios.clienteId = NEW.clienteId);
+								WHERE servicios.clienteId = NEW.clienteId AND servicios.estado <> 'Cancelado');
 	IF numServicios = 0 THEN
 		SET New.costeTotal = NEW.costeTotal/2;
 	END IF;					
