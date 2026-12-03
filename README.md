@@ -525,7 +525,7 @@ Diagrama de Objetos UML (Escenario 2)
   
   -Chat(!id, @servicioId, #@incidenciaId, fechaCreacion, activo)
   
-  -Mensaje(!id, @chatId, @usuarioId, contenido, fechaHora, leido)
+  -Mensaje(!id, @chatId, @usuarioId, @mensajeAnteriorId, contenido, fechaHora, leido)
   
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
