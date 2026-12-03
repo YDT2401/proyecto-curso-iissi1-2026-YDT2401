@@ -1,3 +1,23 @@
+-- R.N.01. Cambios y cancelaciones de reservas
+DELIMITER //
+CREATE OR REPLACE TRIGGER cancelacionReservas
+BEFORE UPDATE ON servicios FOR EACH ROW
+BEGIN
+	DECLARE precioHora DECIMAL(10, 2);
+	IF NEW.estadoServicio = 'Cancelado' AND HOUR(TIMEDIFF(OLD.fechaInicio, SYSDATE())) < 12 THEN 
+		SET precioHora = (SELECT trabajadores.tarifaHora
+								FROM trabajadores
+								WHERE NEW.trabajadorId = trabajadores.id);
+		SET NEW.costeTotal = precioHora;
+		IF NOT EXISTS(SELECT 1 FROM facturas WHERE NEW.id = facturas.servicioId) THEN 
+			INSERT INTO facturas(fechaPago, pagada, servicioId) VALUES (NULL, FALSE, NEW.id);
+		END IF;
+	ELSE
+		SET NEW.costeTotal = 0.0;
+	END IF;
+END //
+DELIMITER ;
+ 
 -- R.N.02. Restricción de reseñas
 DELIMITER //
 CREATE OR REPLACE TRIGGER comprobarReseña
@@ -50,8 +70,8 @@ BEFORE INSERT OR UPDATE ON facturas FOR EACH ROW
 BEGIN 
 	DECLARE incidenciasSinCerrar INT;
 	SET incidenciasSinCerrar = (SELECT COUNT(incidencias.id)
-									FROM incidencias
-									WHERE incidencias.servicioId = NEW.servicioId AND incidencias.estado IN ('Abierta', 'En revision'));
+										FROM incidencias
+										WHERE incidencias.servicioId = NEW.servicioId AND incidencias.estado IN ('Abierta', 'En revision'));
 	IF incidenciasSinCerrar > 0 AND NEW.pagada THEN
 		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'No se puede pagar una factura con una incidencia abierta en el servicio';
 	END IF;							
