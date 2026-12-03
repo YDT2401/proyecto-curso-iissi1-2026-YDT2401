@@ -47,13 +47,13 @@ DELIMITER //
 CREATE OR REPLACE TRIGGER denegarPagoFactura
 BEFORE INSERT OR UPDATE ON facturas FOR EACH ROW 
 BEGIN 
-	DECLARE estadoIncidencia VARCHAR(255);
-	SET estadoIncidencia = SELECT	incidencias.estado
+	DECLARE incidenciasSinCerrar BOOLEAN;
+	SET incidenciasSinCerrar = (SELECT COUNT(incidencias.id)
 									FROM facturas
 									JOIN servicios ON servicios.id = facturas.servicioId
 									JOIN incidencias ON incidencias.servicioId = servicios.id
-									WHERE facturas.id = NEW.id;
-	IF estadoIncidencia IN ('Abierta', 'En revision') AND NEW.pagada = TRUE THEN
+									WHERE facturas.id = NEW.id AND incidencias.estado IN ('Abierta', 'En revision'));
+	IF incidenciasSinCerrar AND NEW.pagada = TRUE THEN
 		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'No se puede pagar una factura con una incidencia abierta en el servicio';
 	END IF;							
 END //
@@ -83,7 +83,7 @@ BEGIN
 	SET validacion = (SELECT trabajadores.validado
 							FROM servicios 
 							WHERE servicios.trabajadorId = NEW.trabajadorId);
-	IF estadoIncidencia IN ('Abierta', 'En revision') AND NEW.pagada = TRUE THEN
+	IF validacion = FALSE THEN
 		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'No se puede crear un servicio si el trabajador no esta validado';
 	END IF;							
 END //
