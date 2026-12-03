@@ -45,10 +45,17 @@ ORDER BY nombre ASC;
 -- RF.10. Búsqueda de trabajadores por tarifa
 SELECT dni, tarifaHora
 FROM trabajadores 
-WHERE tarifaHora 
+WHERE tarifaHora <= 33.00
+  AND validado = TRUE
+ORDER BY tarifaHora ASC;
 
 -- RF.11. Control de incidencias en revisión
-
+SELECT asunto, descripcion
+FROM incidencias
+WHERE estado = 'En revision';
 
 -- RF.12. Recuento de mensajes del sistema
-SELECT 
+SELECT COUNT(*) AS totalMensajesMesActual
+FROM mensajes
+WHERE MONTH (fechaHora) = MONTH(CURDATE())
+  AND YEAR(fechaHora) = YEAR(CURDATE());
