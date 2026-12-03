@@ -163,20 +163,20 @@ Consulta para obtener el contenido y fechaHora de los mensajes que tienen el atr
 #### RF.07. Productividad de administradores en incidencias
 Consulta para listar el nombre de cada administrador junto con el recuento total de incidencias que han gestionado y que se encuentran actualmente en estado RESUELTA, evaluando así su volumen de resolución.    
 
-#### RF.08. Recaudación por cancelación de servicios
-Consulta para calcular la suma del costeTotal de los servicios que se encuentran en estado CANCELADO, cruzando con su factura asociada para ver si dicha penalización figura como pagada. 
+#### RF.08. Ingresos y servicios finalizados por especialidad
+Consulta para obtener el nombre de cada especialidad junto con el número total de servicios finalizados y la suma de los importes recaudados (usando el atributo costeTotal) de aquellos cuya factura asociada figure como pagada (pagada = true), ordenados de mayor a menor recaudación.
 
-#### RF.09. Catálogo de especialidades
-Consulta para obtener el nombre y la descripción de todas las especialidades de limpieza registradas en el sistema, ordenadas alfabéticamente.   
+#### RF.09. Ranking de trabajadores validados por valoración media
+Consulta para listar el nombre, DNI y zona de trabajo de los trabajadores validados (validado = true), junto con la puntuación media y el número total de reseñas obtenidas en sus servicios finalizados, ordenados de forma descendente por su nota media.
 
-#### RF.10. Búsqueda de trabajadores por tarifa
-Consulta para listar el dni y la tarifaHora de los trabajadores cuya tarifa sea menor o igual a un importe específico fijado en la búsqueda.   
+#### RF.10. Oferta de trabajadores validados y tarifa media por especialidad y zona
+Consulta para obtener el nombre de cada especialidad y la zona de trabajo junto con el número de trabajadores validados (validado = true) que la ofrecen y su tarifa por hora media, ordenados alfabéticamente por especialidad y zona.
 
-#### RF.11. Control de incidencias en revisión
-Consulta para obtener un listado rápido de los asuntos y descripciones de las incidencias que se encuentran actualmente con el estado EN_REVISION.   
+#### RF.11. Chats activos de mediación en incidencias sin resolver
+Consulta para listar el identificador del chat, su fecha de creación, el asunto y estado de la incidencia asociada, el nombre del cliente que la abrió y el nombre del administrador asignado, filtrando únicamente los chats activos (activo = true) vinculados a incidencias en estado ABIERTA o EN_REVISION.
 
-#### RF.12. Recuento de mensajes del sistema
-Consulta para contabilizar el número total de mensajes registrados en la base de datos que se enviaron durante el mes actual, utilizando el atributo fechaHora.
+#### RF.12. Trazabilidad de respuestas en conversaciones de servicios
+Consulta para obtener los mensajes que responden a otro mensaje previo (mensajeAnteriorId no nulo), mostrando el identificador del servicio asociado al chat, el contenido y autor del mensaje original, y el contenido, autor y fechaHora del mensaje de respuesta, ordenados cronológicamente.
 
 ### 4.1.1. Requisitos de información
 
@@ -525,7 +525,7 @@ Diagrama de Objetos UML (Escenario 2)
   
   -Chat(!id, @servicioId, #@incidenciaId, fechaCreacion, activo)
   
-  -Mensaje(!id, @chatId, @usuarioId, contenido, fechaHora, leido)
+  -Mensaje(!id, @chatId, @usuarioId, @mensajeAnteriorId, contenido, fechaHora, leido)
   
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
