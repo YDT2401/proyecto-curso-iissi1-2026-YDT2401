@@ -33,3 +33,22 @@ JOIN usuarios ON usuarios.id = administradores.usuarioId
 JOIN incidencias ON administradores.id = incidencias.administradorId
 WHERE incidencias.estado = 'Resuelta'
 GROUP BY administradores.id;
+
+-- RF.08. Recaudación por cancelación de servicios
+
+
+-- RF.09. Catálogo de especialidades
+SELECT nombre, descripcion
+FROM especialidad
+ORDER BY nombre ASC;
+
+-- RF.10. Búsqueda de trabajadores por tarifa
+SELECT dni, tarifaHora
+FROM trabajadores 
+WHERE tarifaHora 
+
+-- RF.11. Control de incidencias en revisión
+
+
+-- RF.12. Recuento de mensajes del sistema
+SELECT 
