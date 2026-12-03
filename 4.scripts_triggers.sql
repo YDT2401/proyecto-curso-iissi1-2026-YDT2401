@@ -5,9 +5,9 @@ BEFORE INSERT ON resenas FOR EACH ROW
 BEGIN 
 	DECLARE estado VARCHAR(255);
 	SET estado = (SELECT servicios.estadoServicio
-						FROM servicios
-						JOIN resenas ON resenas.servicioId = servicios.id
-						WHERE resenas.id = NEW.id); 
+						FROM resenas
+						JOIN servicios ON resenas.servicioId = servicios.id
+						WHERE resenas.servicioId = NEW.servicioId); 
 	IF estado <> 'Finalizado' THEN 
 		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Para poder poner una reseña hace falta que haya un servicio finalizado';
 	END IF;
@@ -22,15 +22,16 @@ BEGIN
 	DECLARE media DECIMAL(3,2);
 	DECLARE trabajadorId INT;
 	DECLARE numResenas INT;
-	SET media = (SELECT AVG(resenas.puntuacion) 
-					FROM resenas
-					JOIN servicios ON resenas.servicioId = servicios.id
-					JOIN trabajadores ON servicios.trabajadorId = trabajadores.id);
 	SET trabajadorId = (SELECT trabajadores.id 
 					FROM resenas
 					JOIN servicios ON resenas.servicioId = servicios.id
 					JOIN trabajadores ON servicios.trabajadorId = trabajadores.id
 					WHERE resenas.id = NEW.id);
+	SET media = (SELECT AVG(resenas.puntuacion) 
+					FROM resenas
+					JOIN servicios ON resenas.servicioId = servicios.id
+					JOIN trabajadores ON servicios.trabajadorId = trabajadores.id
+					WHERE trabajadores.id = trabajadorId);
 	SET numResenas = (SELECT COUNT(resenas.id)
 					FROM resenas
 					JOIN servicios ON resenas.servicioId = servicios.id
@@ -47,13 +48,11 @@ DELIMITER //
 CREATE OR REPLACE TRIGGER denegarPagoFactura
 BEFORE INSERT OR UPDATE ON facturas FOR EACH ROW 
 BEGIN 
-	DECLARE incidenciasSinCerrar BOOLEAN;
+	DECLARE incidenciasSinCerrar INT;
 	SET incidenciasSinCerrar = (SELECT COUNT(incidencias.id)
-									FROM facturas
-									JOIN servicios ON servicios.id = facturas.servicioId
-									JOIN incidencias ON incidencias.servicioId = servicios.id
-									WHERE facturas.id = NEW.id AND incidencias.estado IN ('Abierta', 'En revision'));
-	IF incidenciasSinCerrar AND NEW.pagada = TRUE THEN
+									FROM incidencias
+									WHERE incidencias.servicioId = NEW.servicioId AND incidencias.estado IN ('Abierta', 'En revision'));
+	IF incidenciasSinCerrar > 0 AND NEW.pagada THEN
 		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'No se puede pagar una factura con una incidencia abierta en el servicio';
 	END IF;							
 END //
