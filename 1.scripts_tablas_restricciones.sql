@@ -1,4 +1,5 @@
-DROP TABLE IF EXISTS Especialidad;
+DROP TABLE IF EXISTS TrabajadorEspecialidad;
+DROP TABLE IF EXISTS Especialidades;
 DROP TABLE IF EXISTS Mensajes;
 DROP TABLE IF EXISTS Chats;
 DROP TABLE IF EXISTS Resenas;
@@ -45,6 +46,29 @@ CREATE TABLE Trabajadores (
     zonaTrabajo VARCHAR(255) NOT NULL,
     FOREIGN KEY (usuarioId) REFERENCES Usuarios(id)
         ON DELETE CASCADE 
+        ON UPDATE CASCADE
+);
+
+CREATE OR REPLACE TABLE Especialidades(
+	 id INT PRIMARY KEY AUTO_INCREMENT,
+	 nombre VARCHAR(255) NOT NULL,
+	 descripcion VARCHAR(255) NOT NULL,
+	 trabajadorId INT,
+	 FOREIGN KEY (trabajadorId) REFERENCES Trabajadores(id) 
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+
+CREATE TABLE TrabajadorEspecialidad (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    trabajadorId INT NOT NULL,
+    especialidadId INT NOT NULL,
+    UNIQUE (trabajadorId, especialidadId),
+    FOREIGN KEY (trabajadorId) REFERENCES Trabajadores(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    FOREIGN KEY (especialidadId) REFERENCES Especialidades(id)
+        ON DELETE CASCADE
         ON UPDATE CASCADE
 );
 
@@ -140,13 +164,4 @@ CREATE OR REPLACE TABLE Mensajes(
         ON UPDATE CASCADE
 );
 
-CREATE OR REPLACE TABLE Especialidad(
-	 id INT PRIMARY KEY AUTO_INCREMENT,
-	 nombre VARCHAR(255) NOT NULL,
-	 descripcion VARCHAR(255) NOT NULL,
-	 trabajadorId INT,
-	 FOREIGN KEY (trabajadorId) REFERENCES Trabajadores(id) 
-        ON DELETE CASCADE
-        ON UPDATE CASCADE
-);
 
