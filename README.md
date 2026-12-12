@@ -538,20 +538,32 @@ Diagrama de Objetos UML (Escenario 2)
 - Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
 - Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3
 
-|       | EntidadX   | AsociaciónX  | RestricciónX  | Entidad2 ...   | 
-|:-------|:-------|:-------|:-------|:-------|
-| TABLA-1 |        |        |        |        |
-| TABLA-2 |        |        |        |        |
-| TABLA-3 |        |        |        |        |
-| TABLA-4 |        |        |        |        |
-| TRIG-1 |        |        |        |        |
-| TRIG-2 | X      | X      |        | X      |
-| TRIG-3 |        | X      |        | X      |
-| TRIG-4 |        |        | X      |        |
-| CONST-1 |        |        |        |        |
-| CONST-2 | X      | X      |        | X      |
-| CONST-3 |        | X      |        | X      |
-| CONST-4 |        |        | X      |        |
+| Elemento SQL | Usuario | Administrador | Cliente | Trabajador | Especialidad | Servicio | Reseña | Incidencia | Factura | Chat | Mensaje | contrataA | tiene | perteneceA | emite | abre | gestiona | asociadaA | atiende | genera | sobre | escribe | contiene | respondeA | R.N.01 | R.N.02 | R.N.03 | R.N.04 | R.N.05 | R.N.06 |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| TABLA `Usuarios` | X | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| TABLA `Administradores` | X | X | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| TABLA `Clientes` | X | | X | | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| TABLA `Trabajadores` | X | | | X | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| TABLA `Especialidades` | | | | | X | | | | | | | | | | | | | | | | | | | | | | | | | |
+| TABLA `TrabajadorEspecialidad` | | | | X | X | | | | | | | | X | | | | | | | | | | | | | | | | | |
+| TABLA `Servicios` | | | X | X | X | X | | | | | | X | | X | | | | | | | | | | | | | | | | |
+| TABLA `Incidencias` | | X | X | | | X | | X | | | | | | | | X | X | X | | | | | | | | | | | | |
+| TABLA `Facturas` | | | | | | X | | | X | | | | | | X | | | | | | | | | | | | | | | |
+| TABLA `Resenas` | | | X | | | X | X | | | | | | | | | | | | | | X | X | | | | | | | | |
+| TABLA `Chats` | | | | | | X | | X | | X | | | | | | | | | X | X | | | | | | | | | | |
+| TABLA `Mensajes` | X | | | | | | | | | X | X | | | | | | | | | | | X | X | X | | | | | | |
+| CONSTRAINT `Usuarios.email UNIQUE` | X | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
+| CONSTRAINT `UNIQUE (trabajadorId, especialidadId)` | | | | X | X | | | | | | | | X | | | | | | | | | | | | | | | | | |
+| CONSTRAINT `Servicios.fechaFin > fechaInicio` | | | | | | X | | | | | | | | | | | | | | | | | | | | | | | | |
+| CONSTRAINT `Incidencias.fechaResolucion >= fechaApertura` | | | | | | | | X | | | | | | | | | | | | | | | | | | | | | | | 
+| CONSTRAINT `Facturas.fechaPago / pagada` | | | | | | | | | X | | | | | | | | | | | | | | | | | | | | | |
+| CONSTRAINT `Resenas.puntuacion BETWEEN 1 AND 5` | | | | | | | X | | | | | | | | | | | | | | | | | | | | | | | | 
+| TRIG `cancelacionReservas` | | | | X | | X | | | X | | | | | | | | | | | | | | | | X | | | | | |
+| TRIG `comprobarReseña` | | | | | | X | X | | | | | | | | | | | | | | X | | | | | X | | | | |
+| TRIG `comprobacionNotaTrabajadores` | | | | X | | X | X | | | | | | | | | | | | | | X | | | | | | X | | | |
+| TRIG `denegarPagoFactura` | | | | | | X | | X | X | | | | | | X | | | X | | | | | | | | | | X | | |
+| TRIG `rebajaPrimerServicio` | | | X | | | X | | | | | | X | | | | | | | | | | | | | | | | | X | |
+| TRIG `validacionTrabajadores` | | | | X | | X | | | | | | | | | | | | | | | | | | | | | | | | X |
 
 Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
 -- fin entregable 3 --
