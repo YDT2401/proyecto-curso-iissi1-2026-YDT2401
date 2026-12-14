@@ -20,7 +20,7 @@ DELIMITER ;
  
 -- R.N.02. Restricción de reseñas
 DELIMITER //
-CREATE OR REPLACE TRIGGER comprobarReseña
+CREATE OR REPLACE TRIGGER comprobarResena
 BEFORE INSERT ON resenas FOR EACH ROW 
 BEGIN 
 	DECLARE estado VARCHAR(255);
