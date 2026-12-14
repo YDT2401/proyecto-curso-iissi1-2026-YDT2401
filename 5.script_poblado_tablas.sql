@@ -55,15 +55,15 @@ INSERT INTO Trabajadores (id, usuarioId, dni, tarifaHora, validado, zonaTrabajo)
 (6, 13, '67890123F', 15.00, TRUE,  'Centro');
 
 -- ---------------------------------------------------------------------
--- ESPECIALIDADES (trabajadorId se deja a NULL: la relación real va en TrabajadorEspecialidad)
+-- ESPECIALIDADES (la relación con los trabajadores va en TrabajadorEspecialidad)
 -- ---------------------------------------------------------------------
-INSERT INTO Especialidades (id, nombre, descripcion, trabajadorId) VALUES
-(1, 'Limpieza general',    'Limpieza básica de todas las estancias del hogar', NULL),
-(2, 'Limpieza profunda',   'Limpieza a fondo: electrodomésticos, azulejos y rincones', NULL),
-(3, 'Limpieza de cristales','Ventanas, balcones y cristaleras interiores y exteriores', NULL),
-(4, 'Planchado',           'Planchado y organización de ropa', NULL),
-(5, 'Limpieza post-obra',  'Eliminación de polvo y restos tras una reforma', NULL),
-(6, 'Desinfección',        'Desinfección de superficies con productos específicos', NULL);
+INSERT INTO Especialidades (id, nombre, descripcion) VALUES
+(1, 'Limpieza general',    'Limpieza básica de todas las estancias del hogar'),
+(2, 'Limpieza profunda',   'Limpieza a fondo: electrodomésticos, azulejos y rincones'),
+(3, 'Limpieza de cristales','Ventanas, balcones y cristaleras interiores y exteriores'),
+(4, 'Planchado',           'Planchado y organización de ropa'),
+(5, 'Limpieza post-obra',  'Eliminación de polvo y restos tras una reforma'),
+(6, 'Desinfección',        'Desinfección de superficies con productos específicos');
 
 INSERT INTO TrabajadorEspecialidad (trabajadorId, especialidadId) VALUES
 (1, 1), (1, 2), (1, 3),
@@ -77,33 +77,33 @@ INSERT INTO TrabajadorEspecialidad (trabajadorId, especialidadId) VALUES
 -- SERVICIOS
 -- costeTotal = tarifaHora * horas. Si el trigger R.N.05 está activo, el
 -- primer servicio de cada cliente se guardará con el 50 % de descuento;
--- las facturas se generan a partir de Servicios, así que siempre coinciden.
+-- el importe de una factura es el costeTotal de su servicio.
 -- ---------------------------------------------------------------------
-INSERT INTO Servicios (id, clienteId, trabajadorId, fechaInicio, fechaFin, estadoServicio, costeTotal) VALUES
+INSERT INTO Servicios (id, clienteId, trabajadorId, especialidadId, fechaInicio, fechaFin, estadoServicio, costeTotal) VALUES
 -- Finalizados "normales"
-(1,  1, 1, '2026-10-05 09:00:00', '2026-10-05 11:00:00', 'Finalizado', 24.00),
-(2,  1, 2, '2026-10-20 10:00:00', '2026-10-20 13:00:00', 'Finalizado', 43.50),
-(3,  2, 1, '2026-10-12 16:00:00', '2026-10-12 19:00:00', 'Finalizado', 36.00),
-(4,  3, 3, '2026-11-02 09:00:00', '2026-11-02 12:00:00', 'Finalizado', 33.00),
-(5,  4, 2, '2026-11-10 08:00:00', '2026-11-10 10:00:00', 'Finalizado', 29.00),
-(6,  2, 6, '2026-11-15 09:00:00', '2026-11-15 13:00:00', 'Finalizado', 60.00),
+(1, 1, 1, 1, '2026-10-05 09:00:00', '2026-10-05 11:00:00', 'Finalizado', 24.00),
+(2, 1, 2, 4, '2026-10-20 10:00:00', '2026-10-20 13:00:00', 'Finalizado', 43.50),
+(3, 2, 1, 2, '2026-10-12 16:00:00', '2026-10-12 19:00:00', 'Finalizado', 36.00),
+(4, 3, 3, 6, '2026-11-02 09:00:00', '2026-11-02 12:00:00', 'Finalizado', 33.00),
+(5, 4, 2, 1, '2026-11-10 08:00:00', '2026-11-10 10:00:00', 'Finalizado', 29.00),
+(6, 2, 6, 5, '2026-11-15 09:00:00', '2026-11-15 13:00:00', 'Finalizado', 60.00),
 -- Trabajador 4 (Daniel): 6 servicios finalizados que acabarán con 6 reseñas malas
-(7,  1, 4, '2026-09-01 10:00:00', '2026-09-01 12:00:00', 'Finalizado', 18.00),
-(8,  2, 4, '2026-09-08 10:00:00', '2026-09-08 12:00:00', 'Finalizado', 18.00),
-(9,  3, 4, '2026-09-15 10:00:00', '2026-09-15 12:00:00', 'Finalizado', 18.00),
-(10, 4, 4, '2026-09-22 10:00:00', '2026-09-22 12:00:00', 'Finalizado', 18.00),
-(11, 5, 4, '2026-09-29 10:00:00', '2026-09-29 12:00:00', 'Finalizado', 18.00),
-(12, 1, 4, '2026-10-06 10:00:00', '2026-10-06 12:00:00', 'Finalizado', 18.00),
+(7, 1, 4, 1, '2026-09-01 10:00:00', '2026-09-01 12:00:00', 'Finalizado', 18.00),
+(8, 2, 4, 1, '2026-09-08 10:00:00', '2026-09-08 12:00:00', 'Finalizado', 18.00),
+(9, 3, 4, 1, '2026-09-15 10:00:00', '2026-09-15 12:00:00', 'Finalizado', 18.00),
+(10, 4, 4, 1, '2026-09-22 10:00:00', '2026-09-22 12:00:00', 'Finalizado', 18.00),
+(11, 5, 4, 1, '2026-09-29 10:00:00', '2026-09-29 12:00:00', 'Finalizado', 18.00),
+(12, 1, 4, 1, '2026-10-06 10:00:00', '2026-10-06 12:00:00', 'Finalizado', 18.00),
 -- En proceso y pendientes
-(13, 5, 1, '2026-12-14 09:00:00', '2026-12-14 11:00:00', 'En_proceso', 24.00),
-(14, 3, 2, '2026-12-20 10:00:00', '2026-12-20 13:00:00', 'Pendiente',  43.50),
-(15, 4, 3, '2026-12-22 16:00:00', '2026-12-22 18:00:00', 'Pendiente',  22.00),
+(13, 5, 1, 1, '2026-12-14 09:00:00', '2026-12-14 11:00:00', 'En_proceso', 24.00),
+(14, 3, 2, 4, '2026-12-20 10:00:00', '2026-12-20 13:00:00', 'Pendiente',  43.50),
+(15, 4, 3, 6, '2026-12-22 16:00:00', '2026-12-22 18:00:00', 'Pendiente',  22.00),
 -- Cancelados (16: con menos de 12 h -> penalización de 1 hora; 17: con antelación -> sin coste)
-(16, 2, 1, '2026-11-25 09:00:00', '2026-11-25 11:00:00', 'Cancelado',  12.00),
-(17, 5, 6, '2026-12-01 09:00:00', '2026-12-01 11:00:00', 'Cancelado',   0.00),
+(16, 2, 1, 3, '2026-11-25 09:00:00', '2026-11-25 11:00:00', 'Cancelado',  12.00),
+(17, 5, 6, 2, '2026-12-01 09:00:00', '2026-12-01 11:00:00', 'Cancelado',   0.00),
 -- Finalizados con factura pendiente
-(18, 3, 1, '2026-11-20 09:00:00', '2026-11-20 11:00:00', 'Finalizado', 24.00),
-(19, 5, 3, '2026-11-28 10:00:00', '2026-11-28 12:00:00', 'Finalizado', 22.00);
+(18, 3, 1, 1, '2026-11-20 09:00:00', '2026-11-20 11:00:00', 'Finalizado', 24.00),
+(19, 5, 3, 1, '2026-11-28 10:00:00', '2026-11-28 12:00:00', 'Finalizado', 22.00);
 
 -- ---------------------------------------------------------------------
 -- INCIDENCIAS (antes de las facturas, para que R.N.04 las tenga en cuenta)
@@ -118,9 +118,8 @@ INSERT INTO Incidencias (id, clienteId, administradorId, servicioId, asunto, des
 -- FACTURAS (una por servicio finalizado y por el cancelado con penalización)
 -- Sin pagar: 4 y 18 (incidencia sin cerrar) y 19 (sin incidencia, pendiente de cobro).
 -- ---------------------------------------------------------------------
-INSERT INTO Facturas (fechaPago, importeTotal, pagada, servicioId)
+INSERT INTO Facturas (fechaPago, pagada, servicioId)
 SELECT CASE WHEN s.id IN (4, 18, 19) THEN NULL ELSE DATE(s.fechaFin) END,
-       s.costeTotal,
        s.id NOT IN (4, 18, 19),
        s.id
 FROM Servicios s
@@ -149,7 +148,7 @@ INSERT INTO Resenas (id, puntuacion, fecha, comentario, servicioId, clienteId) V
 -- ---------------------------------------------------------------------
 -- CHATS (activos e inactivos; algunos ligados a una incidencia)
 -- ---------------------------------------------------------------------
-INSERT INTO Chats (id, fechaCreacion, activo, servicioId, IncidenciaId) VALUES
+INSERT INTO Chats (id, fechaCreacion, activo, servicioId, incidenciaId) VALUES
 (1, '2026-12-10', TRUE,  13, NULL),
 (2, '2026-12-12', TRUE,  14, NULL),
 (3, '2026-11-21', TRUE,  18, 1),
@@ -160,27 +159,21 @@ INSERT INTO Chats (id, fechaCreacion, activo, servicioId, IncidenciaId) VALUES
 -- ---------------------------------------------------------------------
 -- MENSAJES (usuarioId = usuario que escribe: 1-2 admin, 3-7 clientes, 8-13 trabajadores)
 -- ---------------------------------------------------------------------
-INSERT INTO Mensajes (contenido, fechaHora, leido, chatId, usuarioId) VALUES
--- Chat 1 (servicio 13: cliente 5 <-> trabajadora 1)
-('Hola Ana, ¿puedes traer tus propios productos?',         '2026-12-10 18:00:00', TRUE,  1, 7),
-('Claro, llevo todo lo necesario.',                        '2026-12-10 18:05:00', TRUE,  1, 8),
-('Perfecto, te espero a las 9.',                           '2026-12-13 20:00:00', FALSE, 1, 7),
--- Chat 2 (servicio 14: cliente 3 <-> trabajador 2)
-('Buenas Miguel, ¿podrías centrarte en los cristales?',    '2026-12-12 10:00:00', TRUE,  2, 5),
-('Sin problema, lo apunto.',                               '2026-12-12 10:30:00', FALSE, 2, 9),
--- Chat 3 (incidencia 1: cliente 3, trabajadora 1, admin 1)
-('El baño quedó sin limpiar.',                             '2026-11-21 12:00:00', TRUE,  3, 5),
-('Hemos abierto la incidencia, la revisamos hoy.',         '2026-11-21 13:00:00', TRUE,  3, 1),
-('Hubo un imprevisto, puedo volver mañana.',               '2026-11-22 09:00:00', FALSE, 3, 8),
--- Chat 4 (incidencia 2: cliente 3, trabajadora 3, admin 1)
-('Se rompió un jarrón del salón.',                         '2026-11-03 10:00:00', TRUE,  4, 5),
-('Lo siento, fue un accidente.',                           '2026-11-03 11:00:00', FALSE, 4, 10),
--- Chat 5 (incidencia 3 resuelta: cliente 4, trabajador 2, admin 2)
-('Llegó 45 minutos tarde.',                                '2026-11-11 09:00:00', TRUE,  5, 6),
-('Incidencia resuelta, gracias por avisar.',               '2026-11-14 12:00:00', TRUE,  5, 2),
--- Chat 6 (servicio 1 finalizado)
-('Gracias por el servicio, todo perfecto.',                '2026-10-05 12:00:00', TRUE,  6, 3),
-('A ti por confiar en nosotros.',                          '2026-10-05 12:10:00', TRUE,  6, 8);
+INSERT INTO Mensajes (id, contenido, fechaHora, leido, chatId, usuarioId, mensajeAnteriorId) VALUES
+(1, 'Hola Ana, ¿puedes traer tus propios productos?',         '2026-12-10 18:00:00', TRUE,  1, 7, NULL),
+(2, 'Claro, llevo todo lo necesario.',                        '2026-12-10 18:05:00', TRUE,  1, 8, 1),
+(3, 'Perfecto, te espero a las 9.',                           '2026-12-13 20:00:00', FALSE, 1, 7, 2),
+(4, 'Buenas Miguel, ¿podrías encargarte también del planchado?',    '2026-12-12 10:00:00', TRUE,  2, 5, NULL),
+(5, 'Sin problema, lo apunto.',                               '2026-12-12 10:30:00', FALSE, 2, 9, 4),
+(6, 'El baño quedó sin limpiar.',                             '2026-11-21 12:00:00', TRUE,  3, 5, NULL),
+(7, 'Hemos abierto la incidencia, la revisamos hoy.',         '2026-11-21 13:00:00', TRUE,  3, 1, 6),
+(8, 'Hubo un imprevisto, puedo volver mañana.',               '2026-11-22 09:00:00', FALSE, 3, 8, 7),
+(9, 'Se rompió un jarrón del salón.',                         '2026-11-03 10:00:00', TRUE,  4, 5, NULL),
+(10, 'Lo siento, fue un accidente.',                           '2026-11-03 11:00:00', FALSE, 4, 10, 9),
+(11, 'Llegó 45 minutos tarde.',                                '2026-11-11 09:00:00', TRUE,  5, 6, NULL),
+(12, 'Incidencia resuelta, gracias por avisar.',               '2026-11-14 12:00:00', TRUE,  5, 2, 11),
+(13, 'Gracias por el servicio, todo perfecto.',                '2026-10-05 12:00:00', TRUE,  6, 3, NULL),
+(14, 'A ti por confiar en nosotros.',                          '2026-10-05 12:10:00', TRUE,  6, 8, 13);
 
 -- =====================================================================
 -- COMPROBACIONES (ejecutar y revisar a ojo)
@@ -214,10 +207,11 @@ FROM Facturas f
 JOIN Incidencias i ON i.servicioId = f.servicioId
 WHERE i.estado IN ('Abierta', 'En revision');
 
--- 4) Coherencia: toda factura debe tener el mismo importe que el coste de su servicio (esperado: 0 filas)
-SELECT f.id, f.importeTotal, s.costeTotal
-FROM Facturas f JOIN Servicios s ON s.id = f.servicioId
-WHERE f.importeTotal <> s.costeTotal;
+-- 4) Cada servicio debe tener una especialidad que su trabajador realmente ofrece (esperado: 0 filas)
+SELECT s.id, s.trabajadorId, s.especialidadId
+FROM Servicios s
+LEFT JOIN TrabajadorEspecialidad te ON te.trabajadorId = s.trabajadorId AND te.especialidadId = s.especialidadId
+WHERE te.id IS NULL;
 
 -- 5) Reseñas solo de servicios finalizados y del cliente del servicio (esperado: 0 filas)
 SELECT r.id
@@ -234,15 +228,15 @@ WHERE s.estadoServicio <> 'Finalizado' OR s.clienteId <> r.clienteId;
 -- UPDATE Facturas SET pagada = TRUE, fechaPago = '2026-12-14' WHERE servicioId = 18;
 
 -- R.N.06: crear un servicio con un trabajador no validado (5)
--- INSERT INTO Servicios (clienteId, trabajadorId, fechaInicio, fechaFin, estadoServicio, costeTotal)
--- VALUES (1, 5, '2027-01-10 09:00:00', '2027-01-10 11:00:00', 'Pendiente', 26.00);
+-- INSERT INTO Servicios (clienteId, trabajadorId, especialidadId, fechaInicio, fechaFin, estadoServicio, costeTotal)
+-- VALUES (1, 5, 2, '2027-01-10 09:00:00', '2027-01-10 11:00:00', 'Pendiente', 26.00);
 
 -- CHECK de fechas: fechaFin anterior a fechaInicio
--- INSERT INTO Servicios (clienteId, trabajadorId, fechaInicio, fechaFin, estadoServicio, costeTotal)
--- VALUES (1, 1, '2027-01-10 11:00:00', '2027-01-10 09:00:00', 'Pendiente', 24.00);
+-- INSERT INTO Servicios (clienteId, trabajadorId, especialidadId, fechaInicio, fechaFin, estadoServicio, costeTotal)
+-- VALUES (1, 1, 1, '2027-01-10 11:00:00', '2027-01-10 09:00:00', 'Pendiente', 24.00);
 
 -- CHECK de factura: pagada sin fechaPago
--- INSERT INTO Facturas (fechaPago, importeTotal, pagada, servicioId) VALUES (NULL, 10.00, TRUE, 13);
+-- INSERT INTO Facturas (fechaPago, pagada, servicioId) VALUES (NULL, TRUE, 13);
 
 -- CHECK de reseña: puntuación fuera de rango
 -- INSERT INTO Resenas (puntuacion, fecha, servicioId, clienteId) VALUES (6, '2026-12-14', 19, 5);
