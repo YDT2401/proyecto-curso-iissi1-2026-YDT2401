@@ -121,24 +121,24 @@ INSERT INTO Chats (fechaCreacion, activo, servicioId, incidenciaId) VALUES
 ('2026-11-11', FALSE, 5,  3),
 ('2026-10-01', FALSE, 1,  NULL);
 
-INSERT INTO Mensajes (contenido, fechaHora, leido, chatId, usuarioId) VALUES
+INSERT INTO Mensajes (contenido, fechaHora, leido, chatId, usuarioId, mensajeAnteriorId) VALUES
 -- Chat 1 (servicio 13: cliente 5 <-> trabajadora 1)
-('Hola Ana, ¿puedes traer tus propios productos?',         '2026-12-10 18:00:00', TRUE,  1, 7),
-('Claro, llevo todo lo necesario.',                        '2026-12-10 18:05:00', TRUE,  1, 8),
-('Perfecto, te espero a las 9.',                           '2026-12-13 20:00:00', FALSE, 1, 7),
+('Hola Ana, ¿puedes traer tus propios productos?',         '2026-12-10 18:00:00', TRUE,  1, 7, NULL),
+('Claro, llevo todo lo necesario.',                        '2026-12-10 18:05:00', TRUE,  1, 8, NULL),
+('Perfecto, te espero a las 9.',                           '2026-12-13 20:00:00', FALSE, 1, 7, NULL),
 -- Chat 2 (servicio 14, planchado: cliente 3 <-> trabajador 2)
-('Buenas Miguel, ¿podrías plancharme también las camisas?','2026-12-12 10:00:00', TRUE,  2, 5),
-('Sin problema, lo apunto.',                               '2026-12-12 10:30:00', FALSE, 2, 9),
+('Buenas Miguel, ¿podrías plancharme también las camisas?','2026-12-12 10:00:00', TRUE,  2, 5, NULL),
+('Sin problema, lo apunto.',                               '2026-12-12 10:30:00', FALSE, 2, 9, NULL),
 -- Chat 3 (incidencia 1: cliente 3, trabajadora 1, admin 1)
-('El baño quedó sin limpiar.',                             '2026-11-21 12:00:00', TRUE,  3, 5),
-('Hemos abierto la incidencia, la revisamos hoy.',         '2026-11-21 13:00:00', TRUE,  3, 1),
-('Hubo un imprevisto, puedo volver mañana.',               '2026-11-22 09:00:00', FALSE, 3, 8),
+('El baño quedó sin limpiar.',                             '2026-11-21 12:00:00', TRUE,  3, 5, NULL),
+('Hemos abierto la incidencia, la revisamos hoy.',         '2026-11-21 13:00:00', TRUE,  3, 1, 6),
+('Hubo un imprevisto, puedo volver mañana.',               '2026-11-22 09:00:00', FALSE, 3, 8, 7),
 -- Chat 4 (incidencia 2: cliente 3, trabajadora 3, admin 1)
-('Se rompió un jarrón del salón.',                         '2026-11-03 10:00:00', TRUE,  4, 5),
-('Lo siento, fue un accidente.',                           '2026-11-03 11:00:00', FALSE, 4, 10),
+('Se rompió un jarrón del salón.',                         '2026-11-03 10:00:00', TRUE,  4, 5, NULL),
+('Lo siento, fue un accidente.',                           '2026-11-03 11:00:00', FALSE, 4, 10, NULL),
 -- Chat 5 (incidencia 3 resuelta: cliente 4, trabajador 2, admin 2)
-('Llegó 45 minutos tarde.',                                '2026-11-11 09:00:00', TRUE,  5, 6),
-('Incidencia resuelta, gracias por avisar.',               '2026-11-14 12:00:00', TRUE,  5, 2),
+('Llegó 45 minutos tarde.',                                '2026-11-11 09:00:00', TRUE,  5, 6, NULL),
+('Incidencia resuelta, gracias por avisar.',               '2026-11-14 12:00:00', TRUE,  5, 2, NULL),
 -- Chat 6 (servicio 1 finalizado)
-('Gracias por el servicio, todo perfecto.',                '2026-10-05 12:00:00', TRUE,  6, 3),
-('A ti por confiar en nosotros.',                          '2026-10-05 12:10:00', TRUE,  6, 8);
+('Gracias por el servicio, todo perfecto.',                '2026-10-05 12:00:00', TRUE,  6, 3, NULL),
+('A ti por confiar en nosotros.',                          '2026-10-05 12:10:00', TRUE,  6, 8, NULL);

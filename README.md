@@ -438,32 +438,33 @@ para garantizar que los datos bancarios no sean almacenados en los servidores de
 ### 5.2. Escenarios de prueba
 
 #### Escenario de prueba 1: Servicio finalizado y reseñado (Flujo Exitoso)
-Descripción textual
-Representa la contratación y finalización con éxito del primer servicio de una clienta.
+Representa la contratación, ejecución y valoración satisfactoria de un servicio.
 
-Usuarios: La clienta c1 ("Laura Gómez") contrata al trabajador validado t1 ("Carlos Ruiz"), especialista en esp1 ("Limpieza General").
+- **Usuarios:** Marta Gómez (`c1`) contrata a Ana Torres (`t1`), trabajador validado que ofrece la especialidad Limpieza general (`esp1`).
+- **Servicio:** Se crea `s1` para Marta y Ana con inicio el 5 de octubre de 2026 a las 09:00, fin a las 11:00, estado `Finalizado`, especialidad Limpieza general y coste total de 24,00 €.
+- **Factura:** Se genera `f1` asociada a `s1`, con fecha de pago 6 de octubre de 2026 y atributo `pagada = true`.
+- **Chat y reseña:** Se crea `ch6`, asociado a `s1`, con los mensajes `m13` de Marta y `m14` de Ana. Al estar `s1` en estado `Finalizado`, Marta puede publicar `r1`, con puntuación 5 y comentario "Todo impecable, muy puntual.", cumpliendo RN-02.
 
-Servicio e Impuestos: Se instancia el servicio s1 de 3h (estado = FINALIZADO, costeTotal = 45.0 €). Emite la factura f1 por 45.0 € (pagada = true).
+Diagrama de objetos UML del escenario 1:
 
-Chat y Reseña: Se registra el chat ch1 con el mensaje m1 enviado por c1. Al estar s1 en FINALIZADO, RN-2 permite a c1 publicar la reseña r1 (5 estrellas).
-
-Diagrama de Objetos UML (Escenario 1)
-
-<img src="imagenes/escenario1.png" alt="Escenario de prueba 1" width="1000">
+<p align="center">
+  <img src="imagenes/escenario1f.png" alt="Diagrama UML del escenario exitoso" width="1000">
+</p>
 
 #### Escenario de prueba 2: Incidencia abierta y retención de cobro (Flujo con Disputa)
-Descripción textual
-Valida la apertura de una disputa durante un servicio y el bloqueo del pago mientras la incidencia siga abierta.
+Valida la apertura de una disputa asociada a un servicio, la gestión por un administrador y la retención del cobro.
 
-Servicio y Factura: El cliente c2 ("Manuel Benítez") contrata a la trabajadora t2 ("Ana Martínez", esp2) mediante el servicio s2 (estado = EN_PROCESO, costeTotal = 80.0 €). Se emite la factura f2.
+- **Usuarios:** Elena Navarro (`c2`) contrató a Ana Torres (`t1`) para el servicio `s18`, de Limpieza general.
+- **Servicio y factura:** `s18` se realizó del 20 al 20 de noviembre de 2026, tiene estado `Finalizado` y coste total de 24,00 €. Su factura `f18` tiene `pagada = false` y ninguna fecha de pago.
+- **Incidencia:** Elena abre `inc1`, con asunto `Trabajo incompleto`, descripción "No se limpió el baño durante el servicio." y estado `Abierta`. Ana fue vinculada al servicio y Lucía Fernández (`a1`) queda asignada como administradora.
+- **Retención y mediación:** RN-04 impide pagar `f18` mientras `inc1` permanezca abierta. Se activa `ch3`, vinculado a `s18` y a `inc1`, para la comunicación con el administrador.
+- **Mensajes:** Elena envía `m6` informando del problema, Lucía responde con `m7`, y Ana responde posteriormente con `m8`. En el diagrama, `m7` responde a `m6` y `m8` responde a `m7`, usando la relación `mensajeAnteriorId`.
 
-Incidencia y Retención: Ocurre un desperfecto y c2 abre la incidencia inc1 ("Cristal roto", estado = ABIERTA). La factura se mantiene retenida (f2.pagada = false).
+Diagrama de objetos UML del escenario 2:
 
-Gestión e Interacción: El administrador a1 ("David Rodríguez") asume inc1. Se activa el chat ch2 para mediación, donde a1 envía el mensaje m3 respondiendo al mensaje m2 de c2.
-
-Diagrama de Objetos UML (Escenario 2)
-
-<img src="imagenes/escenario2.png" alt="Escenario de prueba 2" width="1000">
+<p align="center">
+  <img src="imagenes/escenario2f.png" alt="Diagrama UML del escenario con disputa" width="1000">
+</p>
 
 ## 6. Matrices de trazabilidad
 

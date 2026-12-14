@@ -1,0 +1,95 @@
+@startuml
+
+hide circle
+skinparam nodesep 60
+skinparam ranksep 20
+skinparam linetype ortho
+skinparam shadowing false
+
+object "c2: Cliente" as c2 {
+  direccion = "Calle Betis 30, 3ºC, Sevilla"
+}
+object "u2: Usuario" as u2 {
+  nombre = "Elena Navarro"
+  email = "elena.navarro@example.com"
+  telefono = 611000005
+}
+object "t1: Trabajador" as t1 {
+  dni = "12345678A"
+  tarifaHora = 12.00
+  validado = true
+  zonaTrabajo = "Centro"
+}
+object "u3: Usuario" as u3 {
+  nombre = "Ana Torres"
+  email = "ana.torres@example.com"
+  telefono = 622000008
+}
+object "a1: Administrador" as a1
+object "u4: Usuario" as u4 {
+  nombre = "Lucía Fernández"
+  email = "lucia.fernandez@cleanconnect.com"
+  telefono = 600000001
+}
+object "esp1: Especialidad" as esp1 {
+  nombre = "Limpieza general"
+}
+object "s18: Servicio" as s18 {
+  fechaInicio = "2026-11-20 09:00"
+  fechaFin = "2026-11-20 11:00"
+  estadoServicio = "Finalizado"
+  costeTotal = 24.00
+}
+object "f18: Factura" as f18 {
+  fechaPago = null
+  pagada = false
+}
+object "inc1: Incidencia" as inc1 {
+  asunto = "Trabajo incompleto"
+  descripcion = "No se limpió el baño..."
+  estado = "Abierta"
+  fechaApertura = "2026-11-21"
+  fechaResolucion = null
+}
+object "ch3: Chat" as ch3 {
+  fechaCreacion = "2026-11-21"
+  activo = true
+}
+object "m6: Mensaje" as m6 {
+  contenido = "El baño quedó sin limpiar."
+  fechaHora = "2026-11-21 12:00"
+  leido = true
+}
+object "m7: Mensaje" as m7 {
+  contenido = "Hemos abierto la incidencia..."
+  fechaHora = "2026-11-21 13:00"
+  leido = true
+}
+object "m8: Mensaje" as m8 {
+  contenido = "Hubo un imprevisto..."
+  fechaHora = "2026-11-22 09:00"
+  leido = false
+}
+
+u2 -- c2
+u3 -- t1
+u4 -- a1
+t1 "*" -- "*" esp1 : ofrece
+c2 "1" -- "*" s18 : contrata
+t1 "1" -- "*" s18 : realiza
+esp1 "1" -- "*" s18 : clasifica
+s18 "1" -- "0..1" f18 : genera
+c2 "1" -- "*" inc1 : abre
+s18 "1" --- "*" inc1 : tiene
+a1 "1" -- "*" inc1 : gestiona
+s18 "1" -- "*" ch3 : habilita
+inc1 "0..1" -- "*" ch3 : se media
+ch3 "1" -- "*" m6 : contiene
+ch3 "1" -- "*" m7 : contiene
+ch3 "1" -- "*" m8 : contiene
+u2 -- m6 : autor
+u4 - m7 : autor
+u3 - m8 : autor
+m6 "1" <-- "*" m7 : mensajeAnterior
+m7 "1" <-- "*" m8 : mensajeAnterior
+@enduml

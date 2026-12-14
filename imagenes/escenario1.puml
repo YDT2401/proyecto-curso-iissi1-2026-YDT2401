@@ -1,0 +1,85 @@
+@startuml
+hide circle
+skinparam nodesep 50
+skinparam ranksep 30
+skinparam linetype ortho
+skinparam shadowing false
+
+object "c1: Cliente" as c1 {
+  direccion = "Calle Sierpes 12, 2ºA, Sevilla"
+}
+
+object "u1: Usuario" as u1 {
+  nombre = "Marta Gómez"
+  email = "marta.gomez@example.com"
+  telefono = 611000003
+}
+
+object "t1: Trabajador" as t1 {
+  dni = "12345678A"
+  tarifaHora = 12.00
+  validado = true
+  zonaTrabajo = "Centro"
+}
+
+object "u2: Usuario" as u2 {
+  nombre = "Ana Torres"
+  email = "ana.torres@example.com"
+  telefono = 622000008
+}
+
+object "esp1: Especialidad" as esp1 {
+  nombre = "Limpieza general"
+  descripcion = "Limpieza básica..."
+}
+
+object "s1: Servicio" as s1 {
+  fechaInicio = "2026-10-05 09:00"
+  fechaFin = "2026-10-05 11:00"
+  estadoServicio = "Finalizado"
+  costeTotal = 24.00
+}
+
+object "f1: Factura" as f1 {
+  fechaPago = "2026-10-06"
+  pagada = true
+}
+
+object "ch6: Chat" as ch6 {
+  fechaCreacion = "2026-10-05"
+  activo = false
+}
+
+object "m13: Mensaje" as m13 {
+  contenido = "Gracias por el servicio..."
+  fechaHora = "2026-10-05 12:00"
+  leido = true
+}
+
+object "m14: Mensaje" as m14 {
+  contenido = "A ti por confiar..."
+  fechaHora = "2026-10-05 12:10"
+  leido = true
+}
+
+object "r1: Reseña" as r1 {
+  puntuacion = 5
+  fecha = "2026-10-06"
+  comentario = "Todo impecable..."
+}
+
+u1 -- c1
+u2 -- t1
+t1 "*" -- "*" esp1 : ofrece
+c1 "1" --- "*" s1 : contrata
+t1 "1" -- "*" s1 : realiza
+esp1 "1" --- "*" s1 : __clasifica
+s1 "1" -- "0..1" f1 : genera
+s1 "1" -- "0..1" r1 : recibe
+c1 "1" -- "*" r1 : escribe
+s1 "1" -- "*" ch6 :  ___    habilita
+ch6 "1" -- "*" m13 : _contiene
+ch6 "1" -- "*" m14 :contiene
+u1 -- m13 : autor
+u2 -- m14 : autor
+@enduml
