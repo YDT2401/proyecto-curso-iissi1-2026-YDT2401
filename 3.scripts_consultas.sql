@@ -9,6 +9,7 @@ SELECT usuarios.nombre, clientes.direccion, COUNT(servicios.id)
 FROM clientes 
 JOIN usuarios ON clientes.usuarioId = usuarios.id
 JOIN servicios ON clientes.id = servicios.clienteId
+GROUP BY usuarios.nombre
 ORDER BY COUNT(servicios.id) DESC;
 
 -- RF.04. Servicios finalizados con facturas pendientes
@@ -27,7 +28,7 @@ JOIN servicios ON servicios.id = chats.servicioId
 WHERE chats.activo = TRUE AND mensajes.leido = FALSE;
 
 -- RF.07. Productividad de administradores en incidencias
-SELECT usuarios.nombre, COUNT(incidencias.id)
+SELECT usuarios.nombre, COUNT(incidencias.id)	
 FROM administradores
 JOIN usuarios ON usuarios.id = administradores.usuarioId
 JOIN incidencias ON administradores.id = incidencias.administradorId

@@ -1,16 +1,15 @@
-DROP TABLE IF EXISTS TrabajadorEspecialidad;
-DROP TABLE IF EXISTS Especialidades;
 DROP TABLE IF EXISTS Mensajes;
 DROP TABLE IF EXISTS Chats;
 DROP TABLE IF EXISTS Resenas;
 DROP TABLE IF EXISTS Facturas;
 DROP TABLE IF EXISTS Incidencias;
 DROP TABLE IF EXISTS Servicios;
+DROP TABLE IF EXISTS TrabajadorEspecialidad;
+DROP TABLE IF EXISTS Especialidades;
 DROP TABLE IF EXISTS Trabajadores;
 DROP TABLE IF EXISTS Clientes;
 DROP TABLE IF EXISTS Administradores;
 DROP TABLE IF EXISTS Usuarios;
-
 
 CREATE OR REPLACE TABLE Usuarios (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -72,11 +71,11 @@ CREATE OR REPLACE TABLE Servicios (
 	id INT PRIMARY KEY AUTO_INCREMENT,
 	clienteId INT NOT NULL,
 	trabajadorId INT NOT NULL,
-    especialidadId INT NOT NULL,
+	especialidadId INT NOT NULL,
 	fechaInicio DATETIME NOT NULL,
 	fechaFin DATETIME NOT NULL CHECK(fechaFin > fechaInicio),
 	estadoServicio ENUM('Pendiente','En_proceso','Finalizado','Cancelado') NOT NULL,
-	costeTotal DECIMAL(8,2),
+	costeTotal DECIMAL(10,2),
 	FOREIGN KEY (clienteId) REFERENCES Clientes(id)
 		ON DELETE CASCADE  
 		ON UPDATE CASCADE,
@@ -84,8 +83,8 @@ CREATE OR REPLACE TABLE Servicios (
 		ON DELETE CASCADE  
 		ON UPDATE CASCADE,
 	FOREIGN KEY (especialidadId) REFERENCES Especialidades(id)
-        ON DELETE CASCADE
-        ON UPDATE CASCADE
+		ON DELETE CASCADE
+		ON UPDATE CASCADE
 );
 
 CREATE OR REPLACE TABLE Incidencias (
@@ -139,8 +138,8 @@ CREATE OR REPLACE TABLE Chats(
 	fechaCreacion DATE NOT NULL,
 	activo BOOLEAN NOT NULL,
 	servicioId INT NOT NULL,
-	IncidenciaId INT, 
-	FOREIGN KEY (servicioId) REFERENCES Servicios(id) 
+	incidenciaId INT,
+	FOREIGN KEY (servicioId) REFERENCES Servicios(id)
         ON DELETE RESTRICT 
         ON UPDATE RESTRICT,
     FOREIGN KEY (incidenciaId) REFERENCES Incidencias(id) 
@@ -155,14 +154,14 @@ CREATE OR REPLACE TABLE Mensajes(
 	leido BOOLEAN NOT NULL DEFAULT FALSE,
 	chatId INT NOT NULL,
 	usuarioId INT NOT NULL,
-	mensajeAnteriorID VARCHAR(255),
-	FOREIGN KEY (chatId) REFERENCES Chats(id) 
+	mensajeAnteriorId INT,
+	FOREIGN KEY (chatId) REFERENCES Chats(id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
     FOREIGN KEY (usuarioId) REFERENCES Usuarios(id) 
         ON DELETE CASCADE
         ON UPDATE CASCADE,
-	FOREIGN KEY (mensajeAnteriorId) REFERENCES Mensajes(mensajeAnteriorId) 
-        ON DELETE CASCADE
+	FOREIGN KEY (mensajeAnteriorId) REFERENCES Mensajes(id) 
+        ON DELETE SET NULL
         ON UPDATE CASCADE
 );
