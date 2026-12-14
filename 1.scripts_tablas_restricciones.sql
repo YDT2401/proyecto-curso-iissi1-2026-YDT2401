@@ -50,9 +50,9 @@ CREATE TABLE Trabajadores (
 );
 
 CREATE OR REPLACE TABLE Especialidades(
-	 id INT PRIMARY KEY AUTO_INCREMENT,
-	 nombre VARCHAR(255) NOT NULL,
-	 descripcion VARCHAR(255) NOT NULL,
+	id INT PRIMARY KEY AUTO_INCREMENT,
+	nombre VARCHAR(255) NOT NULL,
+	descripcion VARCHAR(255) NOT NULL,
 );
 
 CREATE TABLE TrabajadorEspecialidad (
