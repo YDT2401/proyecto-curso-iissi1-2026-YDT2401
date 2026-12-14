@@ -49,10 +49,10 @@ CREATE TABLE Trabajadores (
         ON UPDATE CASCADE
 );
 
-CREATE OR REPLACE TABLE Especialidades(
+CREATE TABLE Especialidades(
 	id INT PRIMARY KEY AUTO_INCREMENT,
 	nombre VARCHAR(255) NOT NULL,
-	descripcion VARCHAR(255) NOT NULL,
+	descripcion VARCHAR(255) NOT NULL
 );
 
 CREATE TABLE TrabajadorEspecialidad (
@@ -82,7 +82,7 @@ CREATE OR REPLACE TABLE Servicios (
 		ON UPDATE CASCADE,
 	FOREIGN KEY (trabajadorId) REFERENCES Trabajadores(id)
 		ON DELETE CASCADE  
-		ON UPDATE CASCADE
+		ON UPDATE CASCADE,
 	FOREIGN KEY (especialidadId) REFERENCES Especialidades(id)
         ON DELETE CASCADE
         ON UPDATE CASCADE
@@ -110,23 +110,23 @@ CREATE OR REPLACE TABLE Incidencias (
 );
 
 CREATE OR REPLACE TABLE Facturas(
-	 id INT PRIMARY KEY AUTO_INCREMENT,
-	 fechaPago DATE,
-	 pagada BOOLEAN NOT NULL CHECK((fechaPago IS NULL AND pagada IS FALSE) OR (fechaPago IS NOT NULL AND pagada IS TRUE)),
-	 servicioId INT NOT NULL,
-	 FOREIGN KEY (servicioId) REFERENCES Servicios(id) 
+	id INT PRIMARY KEY AUTO_INCREMENT,
+	fechaPago DATE,
+	pagada BOOLEAN NOT NULL CHECK((fechaPago IS NULL AND pagada IS FALSE) OR (fechaPago IS NOT NULL AND pagada IS TRUE)),
+	servicioId INT NOT NULL,
+	FOREIGN KEY (servicioId) REFERENCES Servicios(id) 
         ON DELETE RESTRICT 
         ON UPDATE RESTRICT
 );
 
 CREATE OR REPLACE TABLE Resenas(
-	 id INT PRIMARY KEY AUTO_INCREMENT,
-	 puntuacion INT NOT NULL CHECK(puntuacion BETWEEN 1 AND 5),
-	 fecha DATETIME NOT NULL,
-	 comentario VARCHAR(255),
-	 servicioId INT NOT NULL,
-	 clienteId INT NOT NULL,
-	 FOREIGN KEY (servicioId) REFERENCES Servicios(id) 
+	id INT PRIMARY KEY AUTO_INCREMENT,
+	puntuacion INT NOT NULL CHECK(puntuacion BETWEEN 1 AND 5),
+	fecha DATETIME NOT NULL,
+	comentario VARCHAR(255),
+	servicioId INT NOT NULL,
+	clienteId INT NOT NULL,
+	FOREIGN KEY (servicioId) REFERENCES Servicios(id) 
         ON DELETE RESTRICT 
         ON UPDATE RESTRICT,
     FOREIGN KEY (clienteId) REFERENCES Clientes(id) 
@@ -135,12 +135,12 @@ CREATE OR REPLACE TABLE Resenas(
 );
 
 CREATE OR REPLACE TABLE Chats(
-	 id INT PRIMARY KEY AUTO_INCREMENT,
-	 fechaCreacion DATE NOT NULL,
-	 activo BOOLEAN NOT NULL,
-	 servicioId INT NOT NULL,
-	 IncidenciaId INT, 
-	 FOREIGN KEY (servicioId) REFERENCES Servicios(id) 
+	id INT PRIMARY KEY AUTO_INCREMENT,
+	fechaCreacion DATE NOT NULL,
+	activo BOOLEAN NOT NULL,
+	servicioId INT NOT NULL,
+	IncidenciaId INT, 
+	FOREIGN KEY (servicioId) REFERENCES Servicios(id) 
         ON DELETE RESTRICT 
         ON UPDATE RESTRICT,
     FOREIGN KEY (incidenciaId) REFERENCES Incidencias(id) 
@@ -149,23 +149,20 @@ CREATE OR REPLACE TABLE Chats(
 );
 
 CREATE OR REPLACE TABLE Mensajes(
-	 id INT PRIMARY KEY AUTO_INCREMENT,
-	 contenido VARCHAR(255) NOT NULL,
-	 fechaHora DATETIME NOT NULL,
-	 leido BOOLEAN NOT NULL DEFAULT FALSE,
-	 chatId INT NOT NULL,
-	 usuarioId INT NOT NULL,
-	 mensajeAnteriorID VARCHAR(255),
-	 FOREIGN KEY (chatId) REFERENCES Chats(id) 
+	id INT PRIMARY KEY AUTO_INCREMENT,
+	contenido VARCHAR(255) NOT NULL,
+	fechaHora DATETIME NOT NULL,
+	leido BOOLEAN NOT NULL DEFAULT FALSE,
+	chatId INT NOT NULL,
+	usuarioId INT NOT NULL,
+	mensajeAnteriorID VARCHAR(255),
+	FOREIGN KEY (chatId) REFERENCES Chats(id) 
         ON DELETE CASCADE
         ON UPDATE CASCADE,
     FOREIGN KEY (usuarioId) REFERENCES Usuarios(id) 
         ON DELETE CASCADE
-        ON UPDATE CASCADE
+        ON UPDATE CASCADE,
 	FOREIGN KEY (mensajeAnteriorId) REFERENCES Mensajes(mensajeAnteriorId) 
         ON DELETE CASCADE
         ON UPDATE CASCADE
 );
-
-
-
