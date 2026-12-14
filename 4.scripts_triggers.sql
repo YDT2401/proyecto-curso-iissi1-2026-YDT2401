@@ -12,6 +12,26 @@ BEGIN
         END IF;
     END IF;
 END //
+<<<<<<< HEAD
+=======
+DELIMITER ;
+ 
+-- R.N.02. Restricción de reseñas
+DELIMITER //
+CREATE OR REPLACE TRIGGER comprobarResena
+BEFORE INSERT ON resenas FOR EACH ROW 
+BEGIN 
+	DECLARE estado VARCHAR(255);
+	SET estado = (SELECT servicios.estadoServicio
+						FROM resenas
+						JOIN servicios ON resenas.servicioId = servicios.id
+						WHERE resenas.servicioId = NEW.servicioId); 
+	IF estado <> 'Finalizado' THEN 
+		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Para poder poner una reseña hace falta que haya un servicio finalizado';
+	END IF;
+END //
+DELIMITER ;
+>>>>>>> 7f2d5ded76bebe88e55e0d609746d0e1fd7275b6
 
 CREATE OR REPLACE TRIGGER cancelacionReservasFactura
 AFTER UPDATE ON Servicios FOR EACH ROW
@@ -56,6 +76,7 @@ BEGIN
         UPDATE Trabajadores SET validado = FALSE WHERE id = vTrabajadorId;
     END IF;
 END //
+<<<<<<< HEAD
 
 
 -- R.N.04. Retención de cobro: no se puede pagar con incidencia sin cerrar
@@ -109,3 +130,6 @@ BEGIN
 END //
 
 DELIMITER ;
+=======
+DELIMITER ;
+>>>>>>> 7f2d5ded76bebe88e55e0d609746d0e1fd7275b6
