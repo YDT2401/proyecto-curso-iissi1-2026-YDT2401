@@ -69,8 +69,8 @@ INSERT INTO Servicios (clienteId, trabajadorId, especialidadId, fechaInicio, fec
 (3, 2, 4, '2026-12-20 10:00:00', '2026-12-20 13:00:00', 'Pendiente',  43.50),
 (4, 3, 6, '2026-12-22 16:00:00', '2026-12-22 18:00:00', 'Pendiente',  22.00),
 -- Cancelados (16: con menos de 12 h -> penalización de 1 hora; 17: con antelación -> sin coste)
-(2, 1, 1, '2026-11-25 09:00:00', '2026-11-25 11:00:00', 'Cancelado',  12.00),
-(5, 6, 1, '2026-12-01 09:00:00', '2026-12-01 11:00:00', 'Cancelado',   0.00),
+(2, 1, 1, '2026-12-25 09:00:00', '2026-12-25 11:00:00', 'Pendiente',  36.00),
+(5, 6, 1, '2026-12-15 17:00:00', '2026-12-15 20:00:00', 'Pendiente',  45.00),
 -- Finalizados con factura pendiente
 (3, 1, 1, '2026-11-20 09:00:00', '2026-11-20 11:00:00', 'Finalizado', 24.00),
 (5, 3, 1, '2026-11-28 10:00:00', '2026-11-28 12:00:00', 'Finalizado', 22.00);

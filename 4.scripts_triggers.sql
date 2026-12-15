@@ -22,7 +22,14 @@ BEGIN
         INSERT INTO Facturas (fechaPago, pagada, servicioId) VALUES (NULL, FALSE, NEW.id);
     END IF;
 END //
-
+-- UPDATE Servicios ON Servicios.estadoServicio = 'Cancelado' WHERE Servicios.id = 16;
+SELECT *
+FROM Servicios
+WHERE Servicios.id = 16;
+-- UPDATE Servicios ON Servicios.estadoServicio = 'Cancelado' WHERE Servicios.id = 17;
+SELECT *
+FROM Servicios
+WHERE Servicios.id = 17;
 
 -- R.N.02. Restricción de reseñas: solo sobre servicios finalizados
 CREATE OR REPLACE TRIGGER comprobarResena
