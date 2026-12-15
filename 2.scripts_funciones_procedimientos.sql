@@ -1,8 +1,8 @@
 DROP PROCEDURE IF EXISTS crear_servicio;
 DROP PROCEDURE IF EXISTS cancelar_servicio;
 DROP PROCEDURE IF EXISTS registrar_resena;
-DROP PROCEDURE IF EXISTS resolver_incidencia;
-DROP PROCEDURE IF EXISTS pagar_factura;
+DROP PROCEDURE IF EXISTS trabajadores_mejor_valorados_especialidad;
+DROP PROCEDURE IF EXISTS historial_incidencias_trabajador;
 
 DROP FUNCTION IF EXISTS nota_media_trabajador;
 DROP FUNCTION IF EXISTS numero_trabajadores_especialidad;
@@ -13,101 +13,100 @@ DROP FUNCTION IF EXISTS importe_recaudado_especialidad;
 -- FUNCIONES
 
 DELIMITER //
+
 -- R.I.03. Nota media del trabajador en servicios finalizados
-CREATE FUNCTION nota_media_trabajador(
-    p_trabajador_id INT
-)
+
+CREATE FUNCTION nota_media_trabajador(p_trabajador_id INT)
 RETURNS DECIMAL(3,2)
 READS SQL DATA
 BEGIN
-    DECLARE v_nota_media DECIMAL(3,2);
+   DECLARE v_nota_media DECIMAL(3,2);
 
-    SELECT AVG(resenas.puntuacion)
-    INTO v_nota_media
-    FROM Resenas AS resenas
-    JOIN Servicios AS servicios
-        ON servicios.id = resenas.servicioId
-    WHERE servicios.trabajadorId = p_trabajador_id
-      AND servicios.estadoServicio = 'Finalizado';
+   SELECT AVG(resenas.puntuacion)
+   INTO v_nota_media
+   FROM Resenas AS resenas
+   JOIN Servicios AS servicios
+		ON servicios.id = resenas.servicioId
+   WHERE servicios.trabajadorId = p_trabajador_id
+   	AND servicios.estadoServicio = 'Finalizado';
 
-    RETURN v_nota_media;
+   RETURN v_nota_media;
 END //
 
 -- R.I.01. Número de trabajadores asignados a una especialidad
-CREATE FUNCTION numero_trabajadores_especialidad(
-    p_especialidad_id INT
-)
+
+CREATE FUNCTION numero_trabajadores_especialidad(p_especialidad_id INT)
 RETURNS INT
 READS SQL DATA
 BEGIN
-    DECLARE v_numero_trabajadores INT;
+   DECLARE v_numero_trabajadores INT;
 
-    SELECT COUNT(*)
-    INTO v_numero_trabajadores
-    FROM TrabajadorEspecialidad
-    WHERE especialidadId = p_especialidad_id;
+   SELECT COUNT(*)
+   INTO v_numero_trabajadores
+   FROM TrabajadorEspecialidad    
+	WHERE especialidadId = p_especialidad_id;
 
-    RETURN v_numero_trabajadores;
+   RETURN v_numero_trabajadores;
 END //
 
 -- RF.01. Suma total de las facturas pagadas
+
 CREATE FUNCTION facturacion_total_pagada()
 RETURNS DECIMAL(10,2)
 READS SQL DATA
 BEGIN
-    DECLARE v_total DECIMAL(10,2);
+   DECLARE v_total DECIMAL(10,2);
 
-    SELECT COALESCE(SUM(servicios.costeTotal), 0)
-    INTO v_total
-    FROM Facturas AS facturas
-    JOIN Servicios AS servicios
-        ON servicios.id = facturas.servicioId
-    WHERE facturas.pagada = TRUE;
+   SELECT COALESCE(SUM(servicios.costeTotal), 0)
+   INTO v_total
+   FROM Facturas AS facturas
+   JOIN Servicios AS servicios
+   	ON servicios.id = facturas.servicioId
+   WHERE facturas.pagada = TRUE;
 
-    RETURN v_total;
+   RETURN v_total;
 END //
 
 -- R.I.02. Número total de servicios contratados por un cliente
-CREATE FUNCTION total_servicios_cliente(
-    p_cliente_id INT
-)
+
+CREATE FUNCTION total_servicios_cliente(p_cliente_id INT)
 RETURNS INT
 READS SQL DATA
 BEGIN
-    DECLARE v_total INT;
+   DECLARE v_total INT;
 
-    SELECT COUNT(*)
-    INTO v_total
-    FROM Servicios
-    WHERE clienteId = p_cliente_id;
+   SELECT COUNT(*)
+   INTO v_total
+   FROM Servicios
+   WHERE clienteId = p_cliente_id;
 
-    RETURN v_total;
+   RETURN v_total;
 END //
 
 -- RF.08. Importe recaudado de una especialidad
-CREATE FUNCTION importe_recaudado_especialidad(
-    p_especialidad_id INT
-)
+
+CREATE FUNCTION importe_recaudado_especialidad(p_especialidad_id INT)
 RETURNS DECIMAL(10,2)
 READS SQL DATA
 BEGIN
-    DECLARE v_importe DECIMAL(10,2);
+   DECLARE v_importe DECIMAL(10,2);
 
-    SELECT COALESCE(SUM(servicios.costeTotal), 0)
-    INTO v_importe
-    FROM Servicios AS servicios
-    JOIN Facturas AS facturas
-        ON facturas.servicioId = servicios.id
-    WHERE servicios.especialidadId = p_especialidad_id
-        AND servicios.estadoServicio = 'Finalizado'
-        AND facturas.pagada = TRUE;
+   SELECT COALESCE(SUM(servicios.costeTotal), 0)
+   INTO v_importe
+   FROM Servicios AS servicios
+   JOIN Facturas AS facturas
+      ON facturas.servicioId = servicios.id
+   WHERE servicios.especialidadId = p_especialidad_id
+      AND servicios.estadoServicio = 'Finalizado'
+      AND facturas.pagada = TRUE;
 
-    RETURN v_importe;
+   RETURN v_importe;
 END //
 
 -- PROCEDIMIENTOS
 
 -- P.01. Crear un servicio y su chat (R.N.05 rebaja del primer servicio y R.N.06 trabajador validado, vía triggers)
+
 CREATE PROCEDURE crear_servicio(
     IN p_cliente_id INT,
     IN p_trabajador_id INT,
@@ -128,8 +127,6 @@ BEGIN
         RESIGNAL;
     END;
 
-    START TRANSACTION;
-
     IF NOT EXISTS (SELECT 1 FROM Clientes WHERE id = p_cliente_id) THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'El cliente no existe';
@@ -146,6 +143,8 @@ BEGIN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'El trabajador no ofrece esa especialidad';
     END IF;
+    
+    START TRANSACTION;
 
     -- Coste = tarifa por hora x duración (la rebaja del primer servicio la aplica el trigger)
     SELECT tarifaHora INTO v_tarifa FROM Trabajadores WHERE id = p_trabajador_id;
@@ -183,8 +182,6 @@ BEGIN
         RESIGNAL;
     END;
 
-    START TRANSACTION;
-
     SELECT estadoServicio INTO v_estado
     FROM Servicios
     WHERE id = p_servicio_id
@@ -199,7 +196,8 @@ BEGIN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'Solo se pueden cancelar servicios pendientes';
     END IF;
-
+	
+	 START TRANSACTION;
     -- Los triggers calculan la penalización y generan la factura si procede
     UPDATE Servicios
     SET estadoServicio = 'Cancelado'
@@ -240,8 +238,6 @@ BEGIN
         RESIGNAL;
     END;
 
-    START TRANSACTION;
-
     IF NOT EXISTS (SELECT 1 FROM Servicios
                    WHERE id = p_servicio_id AND clienteId = p_cliente_id) THEN
         SIGNAL SQLSTATE '45000'
@@ -252,7 +248,9 @@ BEGIN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'Ese servicio ya tiene una reseña';
     END IF;
-
+	
+	 START TRANSACTION;
+	
     -- Los triggers comprueban que el servicio esté finalizado y suspenden al trabajador si procede
     INSERT INTO Resenas (puntuacion, fecha, comentario, servicioId, clienteId)
     VALUES (p_puntuacion, NOW(), p_comentario, p_servicio_id, p_cliente_id);
@@ -269,99 +267,45 @@ BEGIN
            (SELECT validado FROM Trabajadores WHERE id = v_trabajador_id) AS trabajadorValidado;
 END //
 
--- P.04. Resolver una incidencia y cerrar su chat de mediación (libera el cobro, R.N.04)
-CREATE PROCEDURE resolver_incidencia(
-    IN p_incidencia_id INT
+-- RF.03. Trabajadores mejor valorados por especialidad
+CREATE PROCEDURE trabajadores_mejor_valorados_especialidad(
+    IN p_especialidad_id INT
 )
 BEGIN
-    DECLARE v_estado VARCHAR(20);
-
-    DECLARE EXIT HANDLER FOR SQLEXCEPTION
-    BEGIN
-        ROLLBACK;
-        RESIGNAL;
-    END;
-
-    START TRANSACTION;
-
-    SELECT estado INTO v_estado
-    FROM Incidencias
-    WHERE id = p_incidencia_id
-    FOR UPDATE;
-
-    IF v_estado IS NULL THEN
-        SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'La incidencia no existe';
-    END IF;
-
-    IF v_estado = 'Resuelta' THEN
-        SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'La incidencia ya está resuelta';
-    END IF;
-
-    UPDATE Incidencias
-    SET estado = 'Resuelta',
-        fechaResolucion = CURDATE()
-    WHERE id = p_incidencia_id;
-
-    UPDATE Chats
-    SET activo = FALSE
-    WHERE incidenciaId = p_incidencia_id;
-
-    COMMIT;
-
-    SELECT id AS incidenciaId, asunto, estado, fechaApertura, fechaResolucion
-    FROM Incidencias
-    WHERE id = p_incidencia_id;
+    SELECT usuarios.nombre,
+           trabajadores.dni,
+           trabajadores.tarifaHora,
+           AVG(resenas.puntuacion) AS notaMedia
+    FROM Trabajadores AS trabajadores
+    JOIN Usuarios AS usuarios
+        ON usuarios.id = trabajadores.usuarioId
+    JOIN TrabajadorEspecialidad AS te
+        ON te.trabajadorId = trabajadores.id
+    LEFT JOIN Servicios AS servicios
+        ON servicios.trabajadorId = trabajadores.id
+       AND servicios.estadoServicio = 'Finalizado'
+    LEFT JOIN Resenas AS resenas
+        ON resenas.servicioId = servicios.id
+    WHERE te.especialidadId = p_especialidad_id
+    GROUP BY trabajadores.id, usuarios.nombre, trabajadores.dni, trabajadores.tarifaHora
+    ORDER BY notaMedia DESC;
 END //
 
--- P.05. Pagar una factura (R.N.04: el trigger impide el pago si hay una incidencia sin cerrar)
-CREATE PROCEDURE pagar_factura(
-    IN p_factura_id INT
+-- RF.05. Historial de incidencias de un trabajador
+CREATE PROCEDURE historial_incidencias_trabajador(
+    IN p_trabajador_id INT
 )
 BEGIN
-    DECLARE v_pagada BOOLEAN;
-
-    DECLARE EXIT HANDLER FOR SQLEXCEPTION
-    BEGIN
-        ROLLBACK;
-        RESIGNAL;
-    END;
-
-    START TRANSACTION;
-
-    SELECT pagada INTO v_pagada
-    FROM Facturas
-    WHERE id = p_factura_id
-    FOR UPDATE;
-
-    IF v_pagada IS NULL THEN
-        SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'La factura no existe';
-    END IF;
-
-    IF v_pagada = TRUE THEN
-        SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'La factura ya está pagada';
-    END IF;
-
-    UPDATE Facturas
-    SET pagada = TRUE,
-        fechaPago = CURDATE()
-    WHERE id = p_factura_id;
-
-    COMMIT;
-
-    SELECT facturas.id AS facturaId,
-           facturas.servicioId,
-           servicios.costeTotal AS importe,
-           facturas.pagada,
-           facturas.fechaPago
-    FROM Facturas AS facturas
+    SELECT incidencias.asunto,
+           incidencias.estado,
+           incidencias.fechaApertura
+    FROM Incidencias AS incidencias
     JOIN Servicios AS servicios
-        ON servicios.id = facturas.servicioId
-    WHERE facturas.id = p_factura_id;
+        ON servicios.id = incidencias.servicioId
+    WHERE servicios.trabajadorId = p_trabajador_id
+    ORDER BY incidencias.fechaApertura DESC;
 END //
+
 DELIMITER ;
 
 SELECT nota_media_trabajador(1);
@@ -373,5 +317,5 @@ SELECT importe_recaudado_especialidad(1);
 CALL crear_servicio(1, 1, 1, '2027-01-10 09:00:00', '2027-01-10 11:00:00');
 CALL cancelar_servicio(14);
 CALL registrar_resena(19, 5, 4, 'Muy buen servicio');
-CALL resolver_incidencia(2);
-CALL pagar_factura(15);
+CALL trabajadores_mejor_valorados_especialidad(1);
+CALL historial_incidencias_trabajador(1);
