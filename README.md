@@ -172,8 +172,6 @@ Consulta para listar el nombre, DNI y zona de trabajo de los trabajadores valida
 #### RF.10. Oferta de trabajadores validados y tarifa media por especialidad y zona
 Consulta para obtener el nombre de cada especialidad y la zona de trabajo junto con el número de trabajadores validados (validado = true) que la ofrecen y su tarifa por hora media, ordenados alfabéticamente por especialidad y zona.
 
-#### RF.11. Chats activos de mediación en incidencias sin resolver
-Consulta para listar el identificador del chat, su fecha de creación, el asunto y estado de la incidencia asociada, el nombre del cliente que la abrió y el nombre del administrador asignado, filtrando únicamente los chats activos (activo = true) vinculados a incidencias en estado ABIERTA o EN_REVISION.
 
 
 ### 4.1.1. Requisitos de información
