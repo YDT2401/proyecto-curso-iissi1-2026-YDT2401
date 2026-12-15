@@ -18,7 +18,6 @@ DELIMITER //
 
 CREATE FUNCTION nota_media_trabajador(p_trabajador_id INT)
 RETURNS DECIMAL(3,2)
-READS SQL DATA
 BEGIN
    DECLARE v_nota_media DECIMAL(3,2);
 
@@ -37,7 +36,6 @@ END //
 
 CREATE FUNCTION numero_trabajadores_especialidad(p_especialidad_id INT)
 RETURNS INT
-READS SQL DATA
 BEGIN
    DECLARE v_numero_trabajadores INT;
 
@@ -53,7 +51,6 @@ END //
 
 CREATE FUNCTION facturacion_total_pagada()
 RETURNS DECIMAL(10,2)
-READS SQL DATA
 BEGIN
    DECLARE v_total DECIMAL(10,2);
 
@@ -71,7 +68,6 @@ END //
 
 CREATE FUNCTION total_servicios_cliente(p_cliente_id INT)
 RETURNS INT
-READS SQL DATA
 BEGIN
    DECLARE v_total INT;
 
@@ -87,7 +83,6 @@ END //
 
 CREATE FUNCTION importe_recaudado_especialidad(p_especialidad_id INT)
 RETURNS DECIMAL(10,2)
-READS SQL DATA
 BEGIN
    DECLARE v_importe DECIMAL(10,2);
 
@@ -105,7 +100,7 @@ END //
 
 -- PROCEDIMIENTOS
 
--- P.01. Crear un servicio y su chat (R.N.05 rebaja del primer servicio y R.N.06 trabajador validado, vía triggers)
+-- P.01. Crear un servicio y su chat 
 
 CREATE PROCEDURE crear_servicio(
     IN p_cliente_id INT,
@@ -120,7 +115,6 @@ BEGIN
     DECLARE v_servicio_id INT;
     DECLARE v_chat_id INT;
 
-    -- Manejo de errores: deshace la transacción y relanza el error original
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
         ROLLBACK;
@@ -146,30 +140,23 @@ BEGIN
     
     START TRANSACTION;
 
-    -- Coste = tarifa por hora x duración (la rebaja del primer servicio la aplica el trigger)
     SELECT tarifaHora INTO v_tarifa FROM Trabajadores WHERE id = p_trabajador_id;
     SET v_coste = ROUND(v_tarifa * TIMESTAMPDIFF(MINUTE, p_fecha_inicio, p_fecha_fin) / 60, 2);
 
-    -- Crear el servicio (los triggers validan al trabajador y aplican la rebaja)
     INSERT INTO Servicios (clienteId, trabajadorId, especialidadId, fechaInicio, fechaFin, estadoServicio, costeTotal)
     VALUES (p_cliente_id, p_trabajador_id, p_especialidad_id, p_fecha_inicio, p_fecha_fin, 'Pendiente', v_coste);
 
     SET v_servicio_id = LAST_INSERT_ID();
 
-    -- Crear el chat del servicio
     INSERT INTO Chats (fechaCreacion, activo, servicioId, incidenciaId)
     VALUES (CURDATE(), TRUE, v_servicio_id, NULL);
 
     SET v_chat_id = LAST_INSERT_ID();
 
     COMMIT;
-
-    SELECT servicios.*, v_chat_id AS chatId
-    FROM Servicios AS servicios
-    WHERE servicios.id = v_servicio_id;
 END //
 
--- P.02. Cancelar un servicio pendiente y cerrar su chat (R.N.01 penalización de 1 hora si faltan menos de 12 h, vía triggers)
+-- P.02. Cancelar un servicio pendiente y cerrar su chat
 CREATE PROCEDURE cancelar_servicio(
     IN p_servicio_id INT
 )
@@ -198,30 +185,20 @@ BEGIN
     END IF;
 	
 	 START TRANSACTION;
-    -- Los triggers calculan la penalización y generan la factura si procede
+
     UPDATE Servicios
     SET estadoServicio = 'Cancelado'
     WHERE id = p_servicio_id;
 
-    -- Cerrar los chats del servicio
     UPDATE Chats
     SET activo = FALSE
     WHERE servicioId = p_servicio_id;
 
     COMMIT;
 
-    SELECT servicios.id AS servicioId,
-           servicios.estadoServicio,
-           servicios.costeTotal,
-           facturas.id AS facturaId,
-           facturas.pagada
-    FROM Servicios AS servicios
-    LEFT JOIN Facturas AS facturas
-        ON facturas.servicioId = servicios.id
-    WHERE servicios.id = p_servicio_id;
 END //
 
--- P.03. Registrar una reseña (R.N.02 solo servicios finalizados y R.N.03 suspensión por baja nota, vía triggers)
+-- P.03. Registrar una reseña 
 CREATE PROCEDURE registrar_resena(
     IN p_servicio_id INT,
     IN p_cliente_id INT,
@@ -229,8 +206,6 @@ CREATE PROCEDURE registrar_resena(
     IN p_comentario VARCHAR(255)
 )
 BEGIN
-    DECLARE v_trabajador_id INT;
-    DECLARE v_resena_id INT;
 
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
@@ -251,20 +226,10 @@ BEGIN
 	
 	 START TRANSACTION;
 	
-    -- Los triggers comprueban que el servicio esté finalizado y suspenden al trabajador si procede
     INSERT INTO Resenas (puntuacion, fecha, comentario, servicioId, clienteId)
     VALUES (p_puntuacion, NOW(), p_comentario, p_servicio_id, p_cliente_id);
 
-    SET v_resena_id = LAST_INSERT_ID();
-
-    SELECT trabajadorId INTO v_trabajador_id FROM Servicios WHERE id = p_servicio_id;
-
     COMMIT;
-
-    SELECT v_resena_id AS resenaId,
-           p_puntuacion AS puntuacion,
-           nota_media_trabajador(v_trabajador_id) AS notaMediaTrabajador,
-           (SELECT validado FROM Trabajadores WHERE id = v_trabajador_id) AS trabajadorValidado;
 END //
 
 -- RF.03. Trabajadores mejor valorados por especialidad
