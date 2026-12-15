@@ -175,8 +175,6 @@ Consulta para obtener el nombre de cada especialidad y la zona de trabajo junto 
 #### RF.11. Chats activos de mediación en incidencias sin resolver
 Consulta para listar el identificador del chat, su fecha de creación, el asunto y estado de la incidencia asociada, el nombre del cliente que la abrió y el nombre del administrador asignado, filtrando únicamente los chats activos (activo = true) vinculados a incidencias en estado ABIERTA o EN_REVISION.
 
-#### RF.12. Trazabilidad de respuestas en conversaciones de servicios
-Consulta para obtener los mensajes que responden a otro mensaje previo (mensajeAnteriorId no nulo), mostrando el identificador del servicio asociado al chat, el contenido y autor del mensaje original, y el contenido, autor y fechaHora del mensaje de respuesta, ordenados cronológicamente.
 
 ### 4.1.1. Requisitos de información
 
