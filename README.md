@@ -371,7 +371,7 @@ Pruebas de aceptación:
 
 ### 4.2. Mapa de historias de usuario (opcional)
 <p align="center">
-  <img src="imagenes/Mapa de Historias de Usuario.jpg" alt="Mapa de Historias de Usuario" width="100%">
+  <img src="imagenes/Mapa de Historias de Usuario.png" alt="Mapa de Historias de Usuario" width="100%">
 </p>
 
 ---
