@@ -1,19 +1,3 @@
--- UPDATE Servicios ON Servicios.estadoServicio = 'Cancelado' WHERE Servicios.id = 16;
-SELECT *
-FROM Servicios
-WHERE Servicios.id = 16;
--- UPDATE Servicios ON Servicios.estadoServicio = 'Cancelado' WHERE Servicios.id = 17;
-SELECT *
-FROM Servicios
-WHERE Servicios.id = 17;
-INSERT INTO resenas(puntuacion, fecha, comentario, servicioId, clienteId) VALUES
--- (5, '2026-10-06', 'Todo impecable, muy puntual.',1,  1),
--- (5, '2026-11-06', 'Todo bien',14,  3);
-INSERT INTO resenas(puntuacion, fecha, comentario, servicioId, clienteId) VALUES
--- (1, '2026-09-30', 'Muy descuidado.', 11, 5),
--- (2, '2026-10-07', 'Poco profesional.', 12, 1);
-INSERT INTO Facturas (fechaPago, pagada, servicioId) VALUES
--- ('2026-10-06', TRUE,  18);
 INSERT INTO Usuarios (email, contraseña, nombre, telefono) VALUES
 ('lucia.fernandez@cleanconnect.com', 'hash_demo_01', 'Lucía Fernández',  600000001),
 ('carlos.mendoza@cleanconnect.com',  'hash_demo_02', 'Carlos Mendoza',   600000002),
