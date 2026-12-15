@@ -524,7 +524,7 @@ Diagrama de objetos UML del escenario 2:
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
-- si se identificaron jerarquías en el MC.
+Hemos seguido una estrategia en la que hemos creado las relaciones correspondientes, como por ejemplo TrabajadorEspecialidad que surge de una relación n a m y por tanto es necesaria, y es necesario que tenga las claves principales tanto del trabajador como de la especialidad como claves ajenas, además en las relación 1 a n hemos creado una clave ajena en la tabla con la multiplicidad n que es la clave principal de la relación con multiplicidad 1.
 
 
 ### 8. Matriz de trazabilidad MC/SQL (opcional):
@@ -547,7 +547,6 @@ Diagrama de objetos UML del escenario 2:
 | TABLA `Chats` | | | | | | X | | X | | X | | | | | | | | | X | X | | | | | | | | | | |
 | TABLA `Mensajes` | X | | | | | | | | | X | X | | | | | | | | | | | X | X | X | | | | | | |
 | UNIQUE `Usuarios.email` | X | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |
-| UNIQUE `TrabajadorEspecialidad (trabajadorId, especialidadId)` | | | | X | X | | | | | | | | X | | | | | | | | | | | | | | | | | |
 | ENUM `Servicios.estadoServicio` | | | | | | X | | | | | | | | | | | | | | | | | | | | | | | | |
 | CHECK `Servicios.fechaFin > fechaInicio` | | | | | | X | | | | | | | | | | | | | | | | | | | | | | | | |
 | ENUM `Incidencias.estado` | | | | | | | | X | | | | | | | | | | | | | | | | | | | | | | |
