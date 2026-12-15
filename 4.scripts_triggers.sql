@@ -42,6 +42,9 @@ BEGIN
             SET MESSAGE_TEXT = 'Para poder poner una reseña hace falta que haya un servicio finalizado';
     END IF;
 END //
+INSERT INTO resenas(puntuacion, fecha, comentario, servicioId, clienteId) VALUES
+-- (5, '2026-10-06', 'Todo impecable, muy puntual.',1,  1),
+-- (5, '2026-11-06', 'Todo bien',14,  3);
 
 
 -- R.N.03. Suspensión por baja calificación (media <= 2 con más de 5 reseñas)
@@ -63,6 +66,9 @@ BEGIN
         UPDATE Trabajadores SET validado = FALSE WHERE id = vTrabajadorId;
     END IF;
 END //
+INSERT INTO resenas(puntuacion, fecha, comentario, servicioId, clienteId) VALUES
+-- (1, '2026-09-30', 'Muy descuidado.', 11, 5),
+-- (2, '2026-10-07', 'Poco profesional.', 12, 1);
 
 
 -- R.N.04. Retención de cobro: no se puede pagar con incidencia sin cerrar

@@ -99,7 +99,6 @@ INSERT INTO Facturas (fechaPago, pagada, servicioId) VALUES
 (NULL,         FALSE, 19);
 
 INSERT INTO Resenas (puntuacion, fecha, comentario, servicioId, clienteId) VALUES
-(5, '2026-10-06', 'Todo impecable, muy puntual.',            1,  1),
 (4, '2026-10-21', 'Muy buen trabajo, repetiré.',             2,  1),
 (5, '2026-10-13', 'Ana es encantadora y muy eficiente.',     3,  2),
 (4, '2026-11-03', 'Buen servicio en general.',               4,  3),
@@ -108,9 +107,6 @@ INSERT INTO Resenas (puntuacion, fecha, comentario, servicioId, clienteId) VALUE
 (1, '2026-09-02', 'No limpió la cocina.',                    7,  1),
 (2, '2026-09-09', 'Trabajo muy mejorable.',                  8,  2),
 (1, '2026-09-16', 'Dejó cosas sin limpiar.',                 9,  3),
-(2, '2026-09-23', 'No volveré a contratarlo.',               10, 4),
-(1, '2026-09-30', 'Muy descuidado.',                         11, 5),
-(2, '2026-10-07', 'Poco profesional.',                       12, 1),
 (2, '2026-11-21', 'No terminó el baño.',                     18, 3);
 
 INSERT INTO Chats (fechaCreacion, activo, servicioId, incidenciaId) VALUES
