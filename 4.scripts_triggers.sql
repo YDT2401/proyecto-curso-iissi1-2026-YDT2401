@@ -102,7 +102,7 @@ BEFORE INSERT ON Servicios FOR EACH ROW
 BEGIN
     DECLARE vValidado BOOLEAN;
     SELECT validado INTO vValidado FROM Trabajadores WHERE id = NEW.trabajadorId;
-    IF IFNULL(vValidado, FALSE) = FALSE THEN
+    IF vValidado IS NULL OR vValidado = FALSE THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'No se puede crear un servicio si el trabajador no esta validado';
     END IF;
