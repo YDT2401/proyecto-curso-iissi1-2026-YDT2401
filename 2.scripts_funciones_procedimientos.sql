@@ -273,15 +273,16 @@ END //
 
 DELIMITER ;
 
-SELECT nota_media_trabajador(1);
-SELECT numero_trabajadores_especialidad(1);
-SELECT facturacion_total_pagada();
-SELECT total_servicios_cliente(1);
-SELECT importe_recaudado_especialidad(1);
+-- SELECT nota_media_trabajador(1);
+-- SELECT numero_trabajadores_especialidad(1);
+-- SELECT facturacion_total_pagada();
+-- SELECT total_servicios_cliente(1);
+-- SELECT importe_recaudado_especialidad(1);
 
-CALL crear_servicio(1, 1, 1, '2027-01-10 09:00:00', '2027-01-10 11:00:00');
-CALL cancelar_servicio(14);
-CALL registrar_resena(19, 5, 4, 'Muy buen servicio');
-CALL trabajadores_mejor_valorados_especialidad(1);
-CALL historial_incidencias_trabajador(1);
+-- CALL crear_servicio(1, 1, 1, '2027-01-10 09:00:00', '2027-01-10 11:00:00');
+-- CALL cancelar_servicio(14);
+-- CALL registrar_resena(19, 5, 4, 'Muy buen servicio');
+-- CALL trabajadores_mejor_valorados_especialidad(1);
+-- CALL historial_incidencias_trabajador(1);
+
 
