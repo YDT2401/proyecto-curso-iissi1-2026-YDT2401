@@ -119,8 +119,12 @@ DELIMITER ;
 -- FROM servicios
 -- WHERE Servicios.id = 17;
 -- INSERT INTO resenas(puntuacion, fecha, comentario, servicioId, clienteId) VALUES
--- (5, '2026-10-06', 'Todo impecable, muy puntual.',1,  1),
+-- (5, '2026-10-06', 'Todo impecable, muy puntual.',1,  1);
 -- (5, '2026-11-06', 'Todo bien',14,  3);
 
 -- INSERT INTO Facturas (fechaPago, pagada, servicioId) VALUES
 -- ('2026-10-06', TRUE,  18);
+
+-- INSERT INTO servicios (clienteId, trabajadorId, especialidadId, fechaInicio, fechaFin, estadoServicio, costeTotal) VALUES
+-- (2, 5, 5, '2026-11-15 09:00:00', '2026-11-15 13:00:00', 'Finalizado', 60.00);
+ 
