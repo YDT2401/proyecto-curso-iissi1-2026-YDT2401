@@ -143,19 +143,19 @@ Para garantizar el cobro correcto y permitir la consulta del historial de pagos
 ### 4.1. Requisitos funcionales
 
 #### RF.01. Suma total de los importes de los pagos
-Consulta para calcular la suma de los importes totales de las facturas (usando el atributo importeTotal) que están marcadas como pagadas (pagada = true).   
+Función para calcular la suma de los importes totales de las facturas (usando el atributo importeTotal) que están marcadas como pagadas (pagada = true).   
 
 #### RF.02. Listado de clientes con más servicios 
 Consulta para obtener un listado de clientes (mostrando su nombre y dirección) ordenados de forma descendente por el número total de servicios que han contratado en la plataforma y que aparezca este número.   
 
 #### RF.03. Trabajadores mejor valorados por especialidad
-Consulta para listar el nombre, DNI y tarifaHora de los trabajadores, ordenados por la nota media de la puntuacion de sus reseñas, filtrando exclusivamente por una especialidad concreta.   
+Procedimineto para listar el nombre, DNI y tarifaHora de los trabajadores, ordenados por la nota media de la puntuacion de sus reseñas, filtrando exclusivamente por una especialidad concreta.   
 
 #### RF.04. Servicios finalizados con facturas pendientes
 Consulta para obtener los servicios cuyo estado sea FINALIZADO, pero cuya factura asociada mantenga el campo pagada en falso, mostrando el email y teléfono del cliente deudor para poder contactarle.   
 
 #### RF.05. Historial de incidencias de un trabajador
-Consulta para listar todas las incidencias (mostrando asunto, estado y fechaApertura) asociadas a los servicios que ha realizado un trabajador específico a lo largo del tiempo.   
+Procedimiento para listar todas las incidencias (mostrando asunto, estado y fechaApertura) asociadas a los servicios que ha realizado un trabajador específico a lo largo del tiempo.   
 
 #### RF.06. Mensajes no leídos en chats activos
 Consulta para obtener el contenido y fechaHora de los mensajes que tienen el atributo leido en falso, pertenecientes únicamente a chats cuyo campo activo sea verdadero, indicando a qué servicio pertenecen.   
@@ -163,8 +163,8 @@ Consulta para obtener el contenido y fechaHora de los mensajes que tienen el atr
 #### RF.07. Productividad de administradores en incidencias
 Consulta para listar el nombre de cada administrador junto con el recuento total de incidencias que han gestionado y que se encuentran actualmente en estado RESUELTA, evaluando así su volumen de resolución.    
 
-#### RF.08. Ingresos y servicios finalizados por especialidad
-Consulta para obtener el nombre de cada especialidad junto con el número total de servicios finalizados y la suma de los importes recaudados (usando el atributo costeTotal) de aquellos cuya factura asociada figure como pagada (pagada = true), ordenados de mayor a menor recaudación.
+#### RF.08. Importe recaudado de una especialidad
+Función para obtener el importe recaudado filtrando por el identificador de una especialidad, para ello estadoServicio ha de ser 'Finalizado' y su factura ha de estar pagada (=true).
 
 #### RF.09. Ranking de trabajadores validados por valoración media
 Consulta para listar el nombre, DNI y zona de trabajo de los trabajadores validados (validado = true), junto con la puntuación media y el número total de reseñas obtenidas en sus servicios finalizados, ordenados de forma descendente por su nota media.
