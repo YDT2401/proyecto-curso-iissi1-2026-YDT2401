@@ -22,7 +22,14 @@ BEGIN
         INSERT INTO Facturas (fechaPago, pagada, servicioId) VALUES (NULL, FALSE, NEW.id);
     END IF;
 END //
-
+ UPDATE Servicios ON Servicios.estadoServicio = 'Cancelado' WHERE Servicios.id = 16;
+SELECT *
+FROM Servicios
+WHERE Servicios.id = 16;
+ UPDATE Servicios ON Servicios.estadoServicio = 'Cancelado' WHERE Servicios.id = 17;
+SELECT *
+FROM Servicios
+WHERE Servicios.id = 17;
 
 -- R.N.02. Restricción de reseñas: solo sobre servicios finalizados
 CREATE OR REPLACE TRIGGER comprobarResena
@@ -35,6 +42,10 @@ BEGIN
             SET MESSAGE_TEXT = 'Para poder poner una reseña hace falta que haya un servicio finalizado';
     END IF;
 END //
+INSERT INTO resenas(puntuacion, fecha, comentario, servicioId, clienteId) VALUES
+-- (5, '2026-10-06', 'Todo impecable, muy puntual.',1,  1),
+-- (5, '2026-11-06', 'Todo bien',14,  3);
+
 
 -- R.N.03. Suspensión por baja calificación (media <= 2 con más de 5 reseñas)
 CREATE OR REPLACE TRIGGER comprobacionNotaTrabajadores
@@ -55,6 +66,9 @@ BEGIN
         UPDATE Trabajadores SET validado = FALSE WHERE id = vTrabajadorId;
     END IF;
 END //
+INSERT INTO resenas(puntuacion, fecha, comentario, servicioId, clienteId) VALUES
+-- (1, '2026-09-30', 'Muy descuidado.', 11, 5),
+-- (2, '2026-10-07', 'Poco profesional.', 12, 1);
 
 
 -- R.N.04. Retención de cobro: no se puede pagar con incidencia sin cerrar
@@ -108,7 +122,8 @@ BEGIN
 END //
 
 DELIMITER ;
--- UPDATE Servicios ON Servicios.estadoServicio = 'Cancelado' WHERE Servicios.id = 16;
+
+UPDATE Servicios SET Servicios.estadoServicio = 'Cancelado' WHERE Servicios.id = 16;
 SELECT *
 FROM Servicios
 WHERE Servicios.id = 16;
