@@ -284,3 +284,4 @@ CALL cancelar_servicio(14);
 CALL registrar_resena(19, 5, 4, 'Muy buen servicio');
 CALL trabajadores_mejor_valorados_especialidad(1);
 CALL historial_incidencias_trabajador(1);
+
