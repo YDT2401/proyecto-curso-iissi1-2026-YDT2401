@@ -1,17 +1,17 @@
 INSERT INTO Usuarios (email, contraseña, nombre, telefono) VALUES
-('lucia.fernandez@cleanconnect.com', 'hash_demo_01', 'Lucía Fernández',  600000001),
-('carlos.mendoza@cleanconnect.com',  'hash_demo_02', 'Carlos Mendoza',   600000002),
-('marta.gomez@example.com',          'hash_demo_03', 'Marta Gómez',      611000003),
-('javier.ruiz@example.com',          'hash_demo_04', 'Javier Ruiz',      611000004),
-('elena.navarro@example.com',        'hash_demo_05', 'Elena Navarro',    611000005),
-('pablo.ortega@example.com',         'hash_demo_06', 'Pablo Ortega',     611000006),
-('sofia.delgado@example.com',        'hash_demo_07', 'Sofía Delgado',    611000007),
-('ana.torres@example.com',           'hash_demo_08', 'Ana Torres',       622000008),
-('miguel.castillo@example.com',      'hash_demo_09', 'Miguel Castillo',  622000009),
-('rosa.jimenez@example.com',         'hash_demo_10', 'Rosa Jiménez',     622000010),
-('daniel.vega@example.com',          'hash_demo_11', 'Daniel Vega',      622000011),
-('laura.prieto@example.com',         'hash_demo_12', 'Laura Prieto',     622000012),
-('ivan.romero@example.com',          'hash_demo_13', 'Iván Romero',      622000013);
+('lucia.fernandez@cleanconnect.com', 'adfsadfsfsd', 'Lucía Fernández',  600000001),
+('carlos.mendoza@cleanconnect.com',  'hgf089', 'Carlos Mendoza',   600000002),
+('marta.gomez@example.com',          'dfghgfh47vcdb0', 'Marta Gómez',      611000003),
+('javier.ruiz@example.com',          'oijmfghpok98', 'Javier Ruiz',      611000004),
+('elena.navarro@example.com',        'hgdfiu2', 'Elena Navarro',    611000005),
+('pablo.ortega@example.com',         'pmokrjirm', 'Pablo Ortega',     611000006),
+('sofia.delgado@example.com',        '123y7u432789sd', 'Sofía Delgado',    611000007),
+('ana.torres@example.com',           'uoij35980iojf', 'Ana Torres',       622000008),
+('miguel.castillo@example.com',      'dfgjk329', 'Miguel Castillo',  622000009),
+('rosa.jimenez@example.com',         'fdgd457', 'Rosa Jiménez',     622000010),
+('daniel.vega@example.com',          'bgfkln9', 'Daniel Vega',      622000011),
+('laura.prieto@example.com',         'gr761jiunghfd', 'Laura Prieto',     622000012),
+('ivan.romero@example.com',          '7867gf890', 'Iván Romero',      622000013);
 
 INSERT INTO Administradores (usuarioId) VALUES
 (1),
